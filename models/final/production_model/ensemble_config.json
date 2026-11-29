@@ -1,0 +1,18 @@
+{
+  "winning_ensemble_name": "boosted_pose_transformer_expanded",
+  "weights": {
+    "pose_transformer_cosine": 1.0,
+    "pose_bilstm_attn": 0.0,
+    "mm_pose_language_boosted": 0.0
+  },
+  "models": {
+    "pose_transformer_cosine": "models/final/production_model/pose_transformer_cosine.pt"
+  },
+  "test_metrics": {
+    "top1_accuracy": 0.4956521739130435,
+    "top3_accuracy": 0.7391304347826086,
+    "top5_accuracy": 0.7913043478260869,
+    "top10_accuracy": 0.8478260869565217,
+    "macro_f1": 0.44249999999999995
+  }
+}

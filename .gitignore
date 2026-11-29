@@ -42,6 +42,10 @@ models/checkpoints/*
 !models/checkpoints/.gitkeep
 models/final/*
 !models/final/.gitkeep
+!models/final/production_model/
+!models/final/production_model/pose_transformer_cosine.pt
+!models/final/production_model/production_metadata.json
+!models/final/production_model/ensemble_config.json
 
 # ==================================================
 # Jupyter / Google Colab

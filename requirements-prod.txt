@@ -1,0 +1,18 @@
+# Production runtime dependencies (CPU-optimized for fast, lightweight container builds)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+
+# Computer Vision & Pose Kinematics (headless for Linux containers)
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+rtmlib>=0.0.16
+onnxruntime>=1.16.0
+
+# FastAPI Web Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
