@@ -1,3 +1,14 @@
+---
+title: SignPulse ASL Recognition
+emoji: 🤟
+colorFrom: green
+colorTo: gray
+sdk: gradio
+app_file: app.py
+app_port: 7860
+pinned: false
+---
+
 # ASL Multimodal Gesture Recognition & Vision-Language Prediction System
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
