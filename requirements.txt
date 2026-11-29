@@ -33,6 +33,7 @@ onnxruntime>=1.16.0
 # API & Serving
 fastapi>=0.100.0
 uvicorn>=0.23.0
+gradio>=4.0.0
 python-multipart>=0.0.6
 httpx>=0.24.0
 pydantic>=2.0.0
