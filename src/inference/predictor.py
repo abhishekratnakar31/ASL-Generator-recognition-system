@@ -567,7 +567,12 @@ class ASLEnsembleService:
                     ckpt_file,
                     device=device,
                 )
-            except Exception:
+            except Exception as exc:
+                import logging
+
+                logging.getLogger("asl.predictor").warning(
+                    "Skipping checkpoint %s: %s", ckpt_file.name, exc
+                )
                 continue
 
         if not services:

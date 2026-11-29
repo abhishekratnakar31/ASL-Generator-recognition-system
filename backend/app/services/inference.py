@@ -28,12 +28,14 @@ def get_inference_service() -> Any:
             )
 
     p = Path(ckpt_path)
+    device = os.getenv("ASL_DEVICE", "").strip() or None
     if p.is_dir():
-        _SERVICE_INSTANCE = ASLEnsembleService.from_bundle(p)
+        _SERVICE_INSTANCE = ASLEnsembleService.from_bundle(p, device=device)
     else:
         _SERVICE_INSTANCE = ASLInferenceService.from_checkpoint(
             p,
             vocab_embeddings_path=Path(vocab_path) if vocab_path else None,
+            device=device,
         )
     return _SERVICE_INSTANCE
 

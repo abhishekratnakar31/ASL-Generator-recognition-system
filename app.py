@@ -1,5 +1,6 @@
-"""Hugging Face Spaces (Gradio + ZeroGPU) entrypoint serving the original SignPulse UI."""
+"""Hugging Face Spaces (Gradio 6 + ZeroGPU) entrypoint serving the original SignPulse UI."""
 
+import os
 import time
 from typing import Any
 
@@ -16,14 +17,13 @@ except ImportError:
 
     spaces = _DummySpaces()
 
-from backend.app.main import app as fastapi_app
+from backend.app.main import app as fastapi_app  # noqa: E402
+
+# Run SignPulse FastAPI inference on CPU (~21ms latency) so ZeroGPU's
+# CUDA-outside-@spaces.GPU guard never blocks FastAPI REST endpoints.
+os.environ.setdefault("ASL_DEVICE", "cpu")
 
 CUSTOM_CSS = """
-.gradio-container {
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
-}
 footer { display: none !important; }
 """
 
@@ -34,19 +34,16 @@ def _zero_gpu_warmup() -> str:
     return "ready"
 
 
-with gr.Blocks(
-    title="SignPulse • ASL Recognition & Generation", css=CUSTOM_CSS
-) as demo:
-    gr.HTML("""
-        <iframe
-            src="/app"
-            allow="camera; microphone; autoplay; clipboard-write"
-            style="width:100%; height:95vh; min-height:850px; border:none; display:block;"
-        ></iframe>
+with gr.Blocks(title="SignPulse • ASL Recognition & Generation") as demo:
+    gr.Markdown("""
+        # 🤟 SignPulse — ASL Recognition & Generation
+        Loading your SignPulse Studio... If you are not redirected automatically,
+        **[click here to open SignPulse](/app)**.
         """)
     _hidden_btn = gr.Button(visible=False)
     _hidden_out = gr.Textbox(visible=False)
     _hidden_btn.click(fn=_zero_gpu_warmup, outputs=_hidden_out)
+    demo.load(fn=None, js="() => { window.location.replace('/app'); }")
 
 
 def _attach_signpulse_routes() -> None:
@@ -70,7 +67,7 @@ def _attach_signpulse_routes() -> None:
 
 
 if __name__ == "__main__":
-    demo.launch(prevent_thread_lock=True)
+    demo.launch(prevent_thread_lock=True, ssr_mode=False, css=CUSTOM_CSS)
     _attach_signpulse_routes()
     if hasattr(demo, "block_thread"):
         demo.block_thread()

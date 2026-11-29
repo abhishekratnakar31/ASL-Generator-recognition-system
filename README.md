@@ -19,8 +19,11 @@ pinned: false
 [![Dataset](https://img.shields.io/badge/Dataset-WLASL--100%20(Expanded)-orange.svg)](https://voxel51.com/)
 [![Latency](https://img.shields.io/badge/Latency-21.7ms%20(46.1%20FPS)-success.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live App](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-yellow.svg)](https://abhishek312004-signpulse-asl.hf.space/app)
 
 An end-to-end deep learning system for isolated American Sign Language (ASL) gesture recognition, continuous skeletal kinematics, and cross-modal vision-language representation alignment on the **WLASL-100** benchmark across **strictly disjoint, unseen human signers**.
+
+> **Live Web App (24/7):** [https://abhishek312004-signpulse-asl.hf.space/app](https://abhishek312004-signpulse-asl.hf.space/app)
 
 ---
 
@@ -484,15 +487,19 @@ ASL-Generator-recognition-system/
 │
 ├── configs/                          # Experiment configuration YAMLs
 ├── tests/                            # Automated test suite (52 passing)
-├── reports/                          # Audit logs, journal reports & presentation scripts
-│   ├── PROJECT_JOURNAL_REPORT_SEPT_NOV_2026.md # Full 91-day engineering progress log
-│   ├── SCREEN_RECORDING_PRESENTATION_SCRIPT.md # Video presentation guide
+├── reports/                          # Audit logs, plots & video presentation scripts
+│   ├── FINAL_VIDEO_SCRIPT.md         # Final project showcase video script
+│   ├── MILESTONE_3_AND_FINAL_VIDEO_SCRIPTS.md # Milestone 3 video script
+│   ├── SCREEN_RECORDING_PRESENTATION_SCRIPT.md # Milestone 2 video script
 │   ├── dataset_audit.md              # WLASL metadata audit
 │   ├── preprocessing_audit.md        # Video decoding & seek drift audit
 │   └── repository_audit.md           # Initial technical audit
 │
-├── run_server.sh                     # One-click FastAPI server launcher
-├── requirements.txt                  # Full Python dependencies
+├── app.py                            # Hugging Face Spaces entrypoint (serving /app UI)
+├── go_live.sh                        # 3-option launcher (Local / Hugging Face / Cloudflare)
+├── run_server.sh                     # Direct local FastAPI server launcher
+├── DEPLOYMENT.md                     # Deployment & tunnel quick reference
+├── requirements.txt                  # Python dependencies
 ├── pyproject.toml                    # Linting & build configurations
 └── README.md
 ```
@@ -543,16 +550,17 @@ The project includes an exhaustive unit and integration test suite:
 
 ## FastAPI Inference Service & Endpoints
 
-### Launch Server Locally
+### Launch Server (Local, Hugging Face, or Cloudflare Tunnel)
 ```bash
-# Using the launcher script:
-./run_server.sh
+# Interactive 3-option launcher (1: Local, 2: Deploy to Hugging Face, 3: Cloudflare Tunnel):
+./go_live.sh
 
-# Or directly:
-./.venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+# Or direct local server:
+./run_server.sh
 ```
-- **Web App:** Open [http://localhost:8000](http://localhost:8000)
-- **API Documentation:** Open [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Live Cloud App (24/7):** [https://abhishek312004-signpulse-asl.hf.space/app](https://abhishek312004-signpulse-asl.hf.space/app)
+- **Local Web App:** [http://localhost:8000](http://localhost:8000)
+- **API Documentation:** [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ### API Endpoints
 - **`GET /health`:** Service health status, model type, device, and class count.
