@@ -1,0 +1,36 @@
+{
+  "cohort_id": 10,
+  "cohort_name": "cohort_10_cognition_reactions",
+  "cohort_title": "Cohort 10: Questions, Cognition & Behavioral Reactions",
+  "num_classes": 10,
+  "class_to_id": {
+    "who": 0,
+    "why": 1,
+    "laugh": 2,
+    "cool": 3,
+    "silly": 4,
+    "interest": 5,
+    "convince": 6,
+    "cheat": 7,
+    "accident": 8,
+    "because": 9
+  },
+  "id_to_class": {
+    "0": "who",
+    "1": "why",
+    "2": "laugh",
+    "3": "cool",
+    "4": "silly",
+    "5": "interest",
+    "6": "convince",
+    "7": "cheat",
+    "8": "accident",
+    "9": "because"
+  },
+  "test_metrics": {
+    "top1": 0.6,
+    "top3": 0.84,
+    "top5": 0.88
+  },
+  "train_duration_sec": 7.4
+}

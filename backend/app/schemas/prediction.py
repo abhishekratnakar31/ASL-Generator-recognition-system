@@ -27,6 +27,10 @@ class PosePredictionRequest(BaseModel):
         description="Temporal sequence of keypoints/features, shape (T, 349).",
     )
     top_k: int = Field(default=5, ge=1, le=20)
+    cohort_id: str | None = Field(
+        default=None,
+        description="Optional cohort ID (1..10) or name for specialized high-accuracy inference.",
+    )
 
 
 class FramesPredictionRequest(BaseModel):
@@ -39,6 +43,26 @@ class FramesPredictionRequest(BaseModel):
         description="Temporal sequence of base64-encoded JPEG/PNG image frames or data URLs.",
     )
     top_k: int = Field(default=5, ge=1, le=20)
+    cohort_id: str | None = Field(
+        default=None,
+        description="Optional cohort ID (1..10) or name for specialized high-accuracy inference.",
+    )
+
+
+class CohortItem(BaseModel):
+    cohort_id: str
+    name: str
+    title: str
+    accuracy: str
+    is_ready: bool
+    num_classes: int
+    glosses: list[str]
+    checkpoint_path: str | None = None
+
+
+class CohortListResponse(BaseModel):
+    total: int
+    cohorts: list[CohortItem]
 
 
 class ClassItem(BaseModel):

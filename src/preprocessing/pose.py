@@ -213,6 +213,42 @@ def select_primary_signer(
     return kpts[best_idx, :133, :2], sc[best_idx, :133]
 
 
+def trim_static_pose_frames(
+    pose_seq: np.ndarray,
+    threshold: float = 0.02,
+    min_frames: int = 12,
+) -> np.ndarray:
+    """Strategy 2: Motion boundary trimmer for pose sequences.
+
+    Detects the active gesture burst based on inter-frame kinematic velocity energy
+    and strips out stationary leading and trailing idle frames.
+    """
+    arr = np.asarray(pose_seq, dtype=np.float32)
+    if arr.ndim != 2 or arr.shape[0] < min_frames:
+        return arr
+
+    # Velocity slice is at indices 190..296 (53 joints * 2)
+    vel_slice = arr[:, 190:296]
+    speed = np.linalg.norm(vel_slice.reshape(-1, NUM_ASL_KEYPOINTS, 2), axis=-1).mean(axis=-1)
+    max_speed = float(np.max(speed))
+    if max_speed < threshold:
+        return arr
+
+    cutoff = max(threshold, max_speed * 0.20)
+    active_indices = np.where(speed >= cutoff)[0]
+    if len(active_indices) < 6:
+        return arr
+
+    start_idx = max(0, active_indices[0] - 2)
+    end_idx = min(len(arr) - 1, active_indices[-1] + 2)
+    if (end_idx - start_idx + 1) >= min_frames:
+        cropped = arr[start_idx : end_idx + 1]
+        idxs = np.round(np.linspace(0, len(cropped) - 1, len(arr))).astype(np.int64)
+        return cropped[idxs]
+
+    return arr
+
+
 class PoseExtractor:
     """Extracts 53-joint WholeBody pose kinematics (349-D) from video or frames using rtmlib."""
 
@@ -277,13 +313,14 @@ class PoseExtractor:
             kpts_seq[i] = pk
             scores_seq[i] = ps
 
-        return normalize_asl_keypoints_sequence(
+        norm = normalize_asl_keypoints_sequence(
             kpts_seq,
             scores_seq,
             frame_width=w,
             frame_height=h,
             conf_threshold=self.conf_threshold,
         )
+        return trim_static_pose_frames(norm)
 
     def extract_from_video(
         self,

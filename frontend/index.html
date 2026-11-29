@@ -690,22 +690,40 @@
                     <td class="td-verdict text-green">Open-vocabulary retrieval & semantic grounding</td>
                   </tr>
 
+                  <tr class="row-ensemble">
+                    <td class="td-model">
+                      <div class="model-name-wrap">
+                        <span class="model-badge">Baseline Ensemble</span>
+                        <strong>Multi-Inductive Ensemble (ensemble_equal_three)</strong>
+                      </div>
+                    </td>
+                    <td class="td-modality"><span class="modality-tag">BiLSTM + Transformer + Multimodal</span></td>
+                    <td class="td-num font-mono">41.74%</td>
+                    <td class="td-num font-mono">76.52%</td>
+                    <td class="td-num font-mono">83.91%</td>
+                    <td class="td-num font-mono">0.3907</td>
+                    <td class="td-num font-mono text-green">31.8 ms</td>
+                    <td class="td-retrieval font-mono bold text-green">R@5: 70.43%</td>
+                    <td class="td-vocab font-mono">88 / 100</td>
+                    <td class="td-verdict text-slate">Multi-inductive bias baseline champion</td>
+                  </tr>
+
                   <tr class="row-winner">
                     <td class="td-model">
                       <div class="model-name-wrap">
                         <span class="model-badge badge-winner">PRODUCTION WINNER</span>
-                        <strong>Multi-Inductive Ensemble (ensemble_equal_three)</strong>
+                        <strong>Boosted Pose Transformer (Expanded Dataset)</strong>
                       </div>
                     </td>
-                    <td class="td-modality"><span class="modality-tag tag-winner">BiLSTM + Transformer + Multimodal</span></td>
-                    <td class="td-num font-mono bold text-green">41.74%</td>
-                    <td class="td-num font-mono bold text-green">76.52%</td>
-                    <td class="td-num font-mono bold text-green">83.91%</td>
-                    <td class="td-num font-mono bold text-green">0.3907</td>
-                    <td class="td-num font-mono text-green bold">31.8 ms</td>
+                    <td class="td-modality"><span class="modality-tag tag-winner">53 Keypoints (349-D) + Extra Clips</span></td>
+                    <td class="td-num font-mono bold text-green">49.57%</td>
+                    <td class="td-num font-mono bold text-green">79.13%</td>
+                    <td class="td-num font-mono bold text-green">84.78%</td>
+                    <td class="td-num font-mono bold text-green">0.4425</td>
+                    <td class="td-num font-mono text-green bold">21.7 ms</td>
                     <td class="td-retrieval font-mono bold text-green">R@5: 70.43%</td>
-                    <td class="td-vocab font-mono bold">88 / 100</td>
-                    <td class="td-verdict text-green bold">Highest overall Top-5/Top-10 generalization; deployed</td>
+                    <td class="td-vocab font-mono bold">96 / 100</td>
+                    <td class="td-verdict text-green bold">NEW WINNER (DEPLOYED): +7.83% Top-1 leap; 100% on ACCIDENT; peak generalization across whole dataset</td>
                   </tr>
                 </tbody>
               </table>
@@ -886,6 +904,21 @@
                   </button>
                 </div>
 
+                <!-- Unified Full-Dataset Architecture Indicator -->
+                <div class="unified-model-indicator" style="margin-top: 14px; padding: 10px 12px; background: rgba(15,23,42,0.65); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                    <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">RECOGNITION ENGINE</span>
+                    <span class="hardware-tag" style="background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid #22c55e; font-size: 10px; padding: 2px 6px;">WHOLE DATASET (100 SIGNS)</span>
+                  </div>
+                  <div style="font-size: 11px; color: #cbd5e1; font-weight: 500;">Unified Tri-Modal Ensemble • WLASL-100</div>
+                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">Pose Transformer + Attn-BiLSTM + Vision-Language</div>
+                </div>
+
+                <div class="motion-trimmer-indicator" style="margin-top: 10px; font-size: 11px; color: #38bdf8; display: flex; align-items: center; gap: 6px; background: rgba(56,189,248,0.08); padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(56,189,248,0.2);">
+                  <span class="led-indicator led-blue" style="width: 6px; height: 6px;"></span>
+                  <span>Motion Boundary Trimmer: <strong>ACTIVE</strong></span>
+                </div>
+
                 <div class="hardware-hint-bar">
                   <span class="hint-led led-indicator led-green"></span>
                   <div class="hint-text">
@@ -1015,6 +1048,16 @@
 
               <video id="uploadPreviewVideo" controls class="upload-preview hidden"></video>
 
+              <!-- Unified Full-Dataset Architecture Indicator -->
+              <div class="unified-model-indicator" style="margin-top: 14px; margin-bottom: 12px; padding: 10px 12px; background: rgba(15,23,42,0.65); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">RECOGNITION ENGINE</span>
+                  <span class="hardware-tag" style="background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid #22c55e; font-size: 10px; padding: 2px 6px;">WHOLE DATASET (100 SIGNS)</span>
+                </div>
+                <div style="font-size: 11px; color: #cbd5e1; font-weight: 500;">End-to-End Pose Kinematics • 349-D WholeBody</div>
+                <div style="font-size: 10px; color: #64748b; margin-top: 3px;">Top-5 Prediction across all 100 classes with Motion Boundary Trimming</div>
+              </div>
+
               <!-- Benchmark Sample Cartridges -->
               <div class="sample-cartridges-section">
                 <span class="sample-label">Benchmark Demo Cartridges:</span>
@@ -1023,6 +1066,7 @@
                   <button class="sample-chip" data-sample="drink">"drink"</button>
                   <button class="sample-chip" data-sample="language">"language"</button>
                   <button class="sample-chip" data-sample="computer">"computer"</button>
+                  <button class="sample-chip" data-sample="accident">"accident"</button>
                 </div>
               </div>
 
@@ -1296,10 +1340,15 @@ $$\hat{\mathbf{p}}_i = \frac{\mathbf{p}_i - \mathbf{c}_{\text{shoulder}}}{s_{\te
                     <h4>Multimodal Vision-Language Alignment (Notebook 04)</h4>
                     <p>Integrated <code>all-MiniLM-L6-v2</code> sentence transformer text prototypes with scaled cosine contrastive loss (InfoNCE). Result: <strong>Video-to-Text Recall@5 reached 70.43% and MRR hit 0.5208</strong>. Grounded kinematic sign space into continuous semantic language.</p>
                   </div>
-                  <div class="timeline-step highlight-step">
-                    <div class="step-badge badge-winner">GEN 4 (DEPLOYED)</div>
+                  <div class="timeline-step">
+                    <div class="step-badge">GEN 4</div>
                     <h4>Multi-Inductive Ensembling & Cosine Head (Notebooks 04c & 05)</h4>
                     <p>Combined 3 structurally diverse inductive biases (Self-Attention Transformer + Recurrent BiLSTM + Multimodal Semantic Projector) with hypersphere cosine classification. Result: <strong>76.52% Top-5 and 83.91% Top-10 on locked unseen test signers</strong>.</p>
+                  </div>
+                  <div class="timeline-step highlight-step">
+                    <div class="step-badge badge-winner">GEN 5 (CURRENT SOTA)</div>
+                    <h4>Expanded Dataset Harvest & Boosted Pose Transformer (Notebook 07)</h4>
+                    <p>Harvested archive video instances expanding training data to 868 clips across all 100 classes with zero-leakage test preservation and square-root class balancing. Result: <strong>49.57% Top-1 (+7.83% leap) / 79.13% Top-5 / 84.78% Top-10 / 0.4425 Macro-F1</strong>, achieving 100% test accuracy on challenging motion signs including <code>ACCIDENT</code>.</p>
                   </div>
                 </div>
 
@@ -1550,16 +1599,27 @@ $$\mathbf{t}_c = \text{Normalize}\left(\mathbf{W}_{\text{proj}} \cdot \text{Mini
                         <td>24.8M</td>
                         <td>82/100</td>
                       </tr>
+                      <tr>
+                        <td><strong>Baseline Multi-Inductive Ensemble</strong></td>
+                        <td>Multi-Inductive Ensemble</td>
+                        <td>41.74%</td>
+                        <td>76.52%</td>
+                        <td>83.91%</td>
+                        <td>0.3907</td>
+                        <td>31.8ms</td>
+                        <td>28.7M</td>
+                        <td>88/100</td>
+                      </tr>
                       <tr class="row-winner">
-                        <td><strong>Winning Ensemble (ensemble_equal_three)</strong></td>
-                        <td><strong>Multi-Inductive Ensemble</strong></td>
-                        <td><strong>41.74%</strong></td>
-                        <td><strong>76.52%</strong></td>
-                        <td><strong>83.91%</strong></td>
-                        <td><strong>0.3907</strong></td>
-                        <td><strong>31.8ms</strong></td>
-                        <td><strong>28.7M</strong></td>
-                        <td><strong>88/100</strong></td>
+                        <td><strong>Boosted Pose Transformer (Expanded SOTA)</strong></td>
+                        <td><strong>53 Joints (349-D) + Extra Real Clips</strong></td>
+                        <td><strong>49.57%</strong></td>
+                        <td><strong>79.13%</strong></td>
+                        <td><strong>84.78%</strong></td>
+                        <td><strong>0.4425</strong></td>
+                        <td><strong>21.7ms</strong></td>
+                        <td><strong>2.1M</strong></td>
+                        <td><strong>96/100</strong></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1732,6 +1792,6 @@ $$\mathbf{t}_c = \text{Normalize}\left(\mathbf{W}_{\text{proj}} \cdot \text{Mini
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-  <script src="/frontend/app.js?v=20261117_streamline_v7"></script>
+  <script src="/frontend/app.js?v=20261123_sota_4957"></script>
 </body>
 </html>

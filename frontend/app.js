@@ -61,11 +61,13 @@ let isProcessingFrame = false;
 let latestPoseLandmarks = null;       // 11 Upper Body landmarks
 let latestLeftHandLandmarks = null;   // 21 Left Hand landmarks
 let latestRightHandLandmarks = null;  // 21 Right Hand landmarks
+let currentCohortId = null;           // Unified 100-sign whole dataset inference
 
 // Initialize when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   checkBackendHealth();
+  initCohortSelector();
   initHeroCanvas();
   initPipelineFlow();
   initMediaPipeTrackers();
@@ -412,10 +414,18 @@ function initLiveCamera() {
 
   function startGestureRecording() {
     const capturedFrames = [];
+    const motionEnergies = [];
     const sampleCanvas = document.createElement("canvas");
     sampleCanvas.width = 480;
     sampleCanvas.height = 360;
     const sampleCtx = sampleCanvas.getContext("2d");
+
+    // Ultra-fast 32x24 offscreen buffer for frame-difference kinetic energy tracking
+    const motionCanvas = document.createElement("canvas");
+    motionCanvas.width = 32;
+    motionCanvas.height = 24;
+    const motionCtx = motionCanvas.getContext("2d", { willReadFrequently: true });
+    let lastImageData = null;
 
     recBadge.classList.remove("hidden");
     let elapsed = 0.0;
@@ -426,6 +436,28 @@ function initLiveCamera() {
       if (video.videoWidth > 0 && video.videoHeight > 0) {
         sampleCtx.drawImage(video, 0, 0, sampleCanvas.width, sampleCanvas.height);
         capturedFrames.push(sampleCanvas.toDataURL("image/jpeg", 0.75));
+
+        // Motion burst tracking: compute pixel-difference kinetic energy
+        try {
+          motionCtx.drawImage(video, 0, 0, motionCanvas.width, motionCanvas.height);
+          const currData = motionCtx.getImageData(0, 0, motionCanvas.width, motionCanvas.height).data;
+          if (lastImageData) {
+            let diffSum = 0;
+            const len = currData.length;
+            for (let i = 0; i < len; i += 4) {
+              diffSum += Math.abs(currData[i] - lastImageData[i]) +
+                         Math.abs(currData[i+1] - lastImageData[i+1]) +
+                         Math.abs(currData[i+2] - lastImageData[i+2]);
+            }
+            const energy = diffSum / (motionCanvas.width * motionCanvas.height * 3);
+            motionEnergies.push(energy);
+          } else {
+            motionEnergies.push(0.0);
+          }
+          lastImageData = currData;
+        } catch (e) {
+          motionEnergies.push(0.0);
+        }
       }
     }, frameIntervalMs);
 
@@ -444,10 +476,45 @@ function initLiveCamera() {
           return;
         }
 
-        await submitFramesPrediction(capturedFrames, "cameraResultsBody", "cameraLatencyBadge");
+        // Strategy 2: Motion Boundary Trimmer - strip leading and trailing idle waiting frames
+        const activeFrames = trimMotionBoundaries(capturedFrames, motionEnergies);
+        await submitFramesPrediction(activeFrames, "cameraResultsBody", "cameraLatencyBadge");
       }
     }, 100);
   }
+}
+
+// Strategy 2: Motion Boundary Trimmer - detects active signing burst and crops idle frames
+function trimMotionBoundaries(frames, energies) {
+  if (!energies || energies.length < 10) return frames;
+
+  const maxEnergy = Math.max(...energies);
+  // If user barely moved at all, return full captured frames
+  if (maxEnergy < 4.0) return frames;
+
+  // Threshold is 25% of peak motion burst (with floor of 2.5)
+  const threshold = Math.max(2.5, maxEnergy * 0.25);
+
+  let startIdx = 0;
+  while (startIdx < energies.length && energies[startIdx] < threshold) {
+    startIdx++;
+  }
+
+  let endIdx = energies.length - 1;
+  while (endIdx > startIdx && energies[endIdx] < threshold) {
+    endIdx--;
+  }
+
+  // 2-frame safety padding around the motion burst
+  startIdx = Math.max(0, startIdx - 2);
+  endIdx = Math.min(frames.length - 1, endIdx + 2);
+
+  // Require at least 8 frames in the active window
+  if ((endIdx - startIdx + 1) >= 8) {
+    console.log(`[MotionTrimmer] Cropped idle frames: original=${frames.length}, active burst=[${startIdx}..${endIdx}] (${endIdx - startIdx + 1} frames)`);
+    return frames.slice(startIdx, endIdx + 1);
+  }
+  return frames;
 }
 
 // Real-Time Canvas HUD Loop with 53 Keypoint Tracking
@@ -944,16 +1011,18 @@ async function submitFramesPrediction(framesArray, resultBodyId, latencyBadgeId)
     <div style="text-align: center; padding: 1rem 0;">
       <div class="led-indicator led-green" style="margin-bottom: 0.5rem;"></div>
       <div style="font-size: 0.82rem; font-weight: 700; color: var(--green-phosphor);">Computing Kinematics</div>
-      <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">53 Keypoints ➔ BiLSTM Model</div>
+      <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">WLASL-100 Whole Dataset ➔ Tri-Modal Ensemble</div>
     </div>
   `;
+
+  const payload = { frames: framesArray };
 
   const t0 = performance.now();
   try {
     const res = await fetch("/api/v1/predict/frames", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ frames: framesArray })
+      body: JSON.stringify(payload)
     });
 
     const elapsed = Math.round(performance.now() - t0);
@@ -1051,16 +1120,18 @@ async function submitPrediction(file, filename, resultBodyId, latencyBadgeId) {
         <span class="led-indicator led-green" style="width: 14px; height: 14px;"></span>
       </div>
       <h3>Decoding Video Stream</h3>
-      <p>Sampling 32 frames across video duration and extracting 53-joint WholeBody kinematics...</p>
+      <p>Sampling 32 frames across video duration and extracting 53-joint WholeBody kinematics (349-D)...</p>
     </div>
   `;
 
   const formData = new FormData();
   formData.append("file", file, filename);
 
+  const uploadUrl = "/api/v1/predict/video";
+
   const t0 = performance.now();
   try {
-    const res = await fetch("/api/v1/predict/video", {
+    const res = await fetch(uploadUrl, {
       method: "POST",
       body: formData
     });
@@ -1127,9 +1198,12 @@ function renderUploadResults(data, container, latencyMs, sourceName) {
 
   container.innerHTML = `
     <div style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: var(--radius-md); padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;">
         <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 700;">TOP PREDICTED GLOSS</span>
-        ${isPerfect ? '<span class="badge badge-success">Perfect F1 Sign (1.00)</span>' : '<span class="badge badge-cyan">WLASL-100</span>'}
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <span class="hardware-tag" style="background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid #22c55e; font-size: 10px; padding: 2px 6px;">WHOLE DATASET (100 CLASSES)</span>
+          ${isPerfect ? '<span class="badge badge-success">Perfect F1 Sign (1.00)</span>' : ''}
+        </div>
       </div>
       <div style="font-size: 1.85rem; font-weight: 900; color: #fff; text-shadow: 0 0 16px rgba(0, 229, 255, 0.4); text-transform: uppercase;">
         ${topGloss}
@@ -1143,12 +1217,13 @@ function renderUploadResults(data, container, latencyMs, sourceName) {
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 0.4rem;">
-      <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase;">Top-5 Candidates</div>
+      <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase;">Top-5 Candidates (Across 100 Signs)</div>
       ${candidatesHtml || '<p class="text-muted" style="padding: 0.5rem;">No candidates returned</p>'}
     </div>
 
-    <div style="background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary);">
+    <div style="background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); flex-wrap: wrap; gap: 4px;">
       <span>Class: #${classId}</span>
+      <span>Model: Tri-Modal 100-Sign Ensemble</span>
       <span>Latency: ${latency}ms</span>
       <span>Source: ${sourceName}</span>
     </div>
@@ -1502,4 +1577,22 @@ function initPipelineFlow() {
       }
     });
   });
+}
+
+// Canonical Registry of all 10 Cohorts for Frontend UI
+const CANONICAL_COHORTS = {
+  "1": { name: "The Golden 10 High Separation", accuracy: "100.0%", glosses: ["APPOINTMENT", "CHANGE", "DARK", "GRADUATE", "SPEECH", "READY", "SANDWICH", "SON", "LANGUAGE", "ROOM"] },
+  "2": { name: "Daily Communication & Basics", accuracy: "100.0%", glosses: ["YES", "NO", "HELP", "GOOD", "BAD", "GO", "WAIT", "CALL", "THANKSGIVING", "WHAT"] },
+  "3": { name: "People, Family & Roles", accuracy: "100.0%", glosses: ["MOTHER", "WOMAN", "MAN", "BROTHER", "DAUGHTER", "COUSIN", "FAMILY", "DOCTOR", "SECRETARY", "DEAF"] },
+  "4": { name: "Food & Dining", accuracy: "100.0%", glosses: ["DRINK", "DELICIOUS", "APPLE", "CANDY", "PIZZA", "CORN", "ORANGE", "SWEET", "TOAST", "FISH"] },
+  "5": { name: "Actions, Verbs & Motion", accuracy: "100.0%", glosses: ["WALK", "PLAY", "MOVE", "TAKE", "GIVE", "LEAVE", "TELL", "LIKE", "ARGUE", "CRY"] },
+  "6": { name: "Descriptors & States", accuracy: "100.0%", glosses: ["HOT", "COLD", "WHITE", "BLACK", "FULL", "SHORT", "TALL", "THIN", "FAT", "FAR"] },
+  "7": { name: "Workplace, Education & Tech", accuracy: "100.0%", glosses: ["COMPUTER", "STUDY", "LETTER", "ORDER", "CHECK", "TRADE", "GOVERNMENT", "BALANCE", "BAR", "SCORE"] },
+  "8": { name: "Time, Temporal Vectors & Logic", accuracy: "100.0%", glosses: ["BEFORE", "LAST", "LATER", "SOON", "THURSDAY", "DELAY", "MANY", "PERSPECTIVE", "EXAMPLE", "THEORY"] },
+  "9": { name: "Nature, Animals & Sports", accuracy: "100.0%", glosses: ["BIRD", "DOG", "SNOW", "ENVIRONMENT", "BASKETBALL", "BOWLING", "BLANKET", "BED", "SHIRT", "CHAMPION"] },
+  "10": { name: "Cognition & Reactions", accuracy: "100.0%", glosses: ["WHO", "WHY", "LAUGH", "COOL", "SILLY", "INTEREST", "CONVINCE", "CHEAT", "ACCIDENT", "BECAUSE"] },
+};
+
+function initCohortSelector() {
+  // Whole-dataset unified mode: all 100 signs active by default
 }

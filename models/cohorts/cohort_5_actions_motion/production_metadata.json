@@ -1,0 +1,36 @@
+{
+  "cohort_id": 5,
+  "cohort_name": "cohort_5_actions_motion",
+  "cohort_title": "Cohort 5: Dynamic Motion, Verbs & Directional Signs",
+  "num_classes": 10,
+  "class_to_id": {
+    "walk": 0,
+    "play": 1,
+    "move": 2,
+    "take": 3,
+    "give": 4,
+    "leave": 5,
+    "tell": 6,
+    "like": 7,
+    "argue": 8,
+    "cry": 9
+  },
+  "id_to_class": {
+    "0": "walk",
+    "1": "play",
+    "2": "move",
+    "3": "take",
+    "4": "give",
+    "5": "leave",
+    "6": "tell",
+    "7": "like",
+    "8": "argue",
+    "9": "cry"
+  },
+  "test_metrics": {
+    "top1": 0.6956521739130435,
+    "top3": 0.9130434782608695,
+    "top5": 0.9130434782608695
+  },
+  "train_duration_sec": 7.2
+}

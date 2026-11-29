@@ -1,0 +1,11 @@
+Cohort,Name,Title,Top-1 Acc,Top-3 Acc,Top-5 Acc,Time (s),Saved Model
+1,cohort_1_perfect10,Cohort 1: The Golden 10 High-Separation Signs,100.0%,100.0%,100.0%,8.3,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_1_perfect10/best_model.pt
+2,cohort_2_daily_essentials,Cohort 2: Daily Communication & Core Action Signs,62.5%,83.3%,91.7%,7.7,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_2_daily_essentials/best_model.pt
+3,cohort_3_people_family,"Cohort 3: People, Family & Social Roles",72.7%,81.8%,90.9%,8.2,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_3_people_family/best_model.pt
+4,cohort_4_food_drink,"Cohort 4: Food, Beverage & Dining",37.5%,58.3%,75.0%,6.5,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_4_food_drink/best_model.pt
+5,cohort_5_actions_motion,"Cohort 5: Dynamic Motion, Verbs & Directional Signs",69.6%,91.3%,91.3%,7.2,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_5_actions_motion/best_model.pt
+6,cohort_6_descriptors_states,Cohort 6: Physical Descriptors & Bodily States,52.2%,78.3%,87.0%,7.7,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_6_descriptors_states/best_model.pt
+7,cohort_7_work_technology,"Cohort 7: Workplace, Education, Tools & Technology",52.2%,82.6%,87.0%,6.6,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_7_work_technology/best_model.pt
+8,cohort_8_temporal_sequences,"Cohort 8: Time, Temporal Vectors & Logic",70.8%,91.7%,100.0%,7.9,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_8_temporal_sequences/best_model.pt
+9,cohort_9_nature_sports,"Cohort 9: Nature, Animals, Sports & Everyday Objects",54.5%,81.8%,81.8%,7.5,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_9_nature_sports/best_model.pt
+10,cohort_10_cognition_reactions,"Cohort 10: Questions, Cognition & Behavioral Reactions",60.0%,84.0%,88.0%,7.4,/content/drive/MyDrive/ASL-Recognition/models/cohorts/cohort_10_cognition_reactions/best_model.pt

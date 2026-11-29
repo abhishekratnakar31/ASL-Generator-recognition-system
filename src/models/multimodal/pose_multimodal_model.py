@@ -1,6 +1,7 @@
 """Pose-and-Visual Multimodal Vision-Language architecture for ASL recognition."""
 
 import math
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -68,6 +69,113 @@ class TemporalBiLSTMEncoder(nn.Module):
         h = self.input_proj(x)
         seq, _ = self.lstm(h)
         return self.attn_pool(self.norm(seq))
+
+
+class PoseBoostedASLModel(nn.Module):
+    """High-accuracy Pose Transformer with multi-layer attention pooling & cosine classifier."""
+
+    def __init__(
+        self,
+        num_classes: int = 100,
+        pose_dim: int = 349,
+        hidden_dim: int = 192,
+        embed_dim: int = 192,
+        num_layers: int = 2,
+        num_heads: int = 4,
+        dropout: float = 0.35,
+        max_seq_len: int = 64,
+    ) -> None:
+        super().__init__()
+        self.num_classes = int(num_classes)
+        self.pose_encoder = BoostedTemporalTransformerEncoder(
+            input_dim=pose_dim,
+            embed_dim=hidden_dim,
+            num_layers=num_layers,
+            num_heads=num_heads,
+            dim_feedforward=hidden_dim * 2,
+            dropout=dropout,
+            max_seq_len=max_seq_len,
+        )
+        self.motion_projection = nn.Sequential(
+            nn.Dropout(dropout),
+            nn.Linear(hidden_dim, embed_dim),
+            nn.LayerNorm(embed_dim),
+        )
+        self.classifier = CosineClassifier(embed_dim, num_classes)
+
+    def forward(self, x: torch.Tensor, **kwargs: Any) -> dict[str, torch.Tensor]:
+        feat = self.pose_encoder(x)
+        repr_vec = self.motion_projection(feat)
+        logits = self.classifier(repr_vec)
+        return {"logits": logits, "representation": repr_vec}
+
+
+class MultiLayerAttentionPool(nn.Module):
+    """2-layer MLP temporal attention pool for kinematic sequences."""
+
+    def __init__(self, dim: int) -> None:
+        super().__init__()
+        self.attn = nn.Sequential(
+            nn.Linear(dim, dim // 2),
+            nn.Tanh(),
+            nn.Linear(dim // 2, 1),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        weights = F.softmax(self.attn(x), dim=1)
+        return torch.sum(x * weights, dim=1)
+
+
+class BoostedTemporalTransformerEncoder(nn.Module):
+    """Transformer encoder with sinusoidal buffer and MultiLayerAttentionPool."""
+
+    pe: torch.Tensor
+
+    def __init__(
+        self,
+        input_dim: int = 349,
+        embed_dim: int = 192,
+        num_layers: int = 2,
+        num_heads: int = 4,
+        dim_feedforward: int = 384,
+        dropout: float = 0.35,
+        max_seq_len: int = 64,
+    ) -> None:
+        super().__init__()
+        self.input_proj = nn.Sequential(
+            nn.LayerNorm(input_dim),
+            nn.Linear(input_dim, embed_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+        )
+        pe = torch.zeros(1, max_seq_len, embed_dim)
+        pos = torch.arange(0, max_seq_len, dtype=torch.float32).unsqueeze(1)
+        div = torch.exp(
+            torch.arange(0, embed_dim, 2, dtype=torch.float32)
+            * (-math.log(10000.0) / embed_dim)
+        )
+        pe[0, :, 0::2] = torch.sin(pos * div)
+        pe[0, :, 1::2] = torch.cos(pos * div)
+        self.register_buffer("pe", pe)
+
+        encoder_layer = nn.TransformerEncoderLayer(
+            d_model=embed_dim,
+            nhead=num_heads,
+            dim_feedforward=dim_feedforward,
+            dropout=dropout,
+            activation="gelu",
+            batch_first=True,
+            norm_first=True,
+        )
+        self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
+        self.norm = nn.LayerNorm(embed_dim)
+        self.pool = MultiLayerAttentionPool(embed_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        b, t, d = x.shape
+        h = self.input_proj(x) + self.pe[:, :t, :]
+        encoded = self.norm(self.encoder(h))
+        return self.pool(encoded)
 
 
 class PoseVisualMultimodalModel(nn.Module):

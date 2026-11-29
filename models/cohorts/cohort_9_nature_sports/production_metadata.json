@@ -1,0 +1,36 @@
+{
+  "cohort_id": 9,
+  "cohort_name": "cohort_9_nature_sports",
+  "cohort_title": "Cohort 9: Nature, Animals, Sports & Everyday Objects",
+  "num_classes": 10,
+  "class_to_id": {
+    "bird": 0,
+    "dog": 1,
+    "snow": 2,
+    "environment": 3,
+    "basketball": 4,
+    "bowling": 5,
+    "blanket": 6,
+    "bed": 7,
+    "shirt": 8,
+    "champion": 9
+  },
+  "id_to_class": {
+    "0": "bird",
+    "1": "dog",
+    "2": "snow",
+    "3": "environment",
+    "4": "basketball",
+    "5": "bowling",
+    "6": "blanket",
+    "7": "bed",
+    "8": "shirt",
+    "9": "champion"
+  },
+  "test_metrics": {
+    "top1": 0.5454545454545454,
+    "top3": 0.8181818181818182,
+    "top5": 0.8181818181818182
+  },
+  "train_duration_sec": 7.5
+}

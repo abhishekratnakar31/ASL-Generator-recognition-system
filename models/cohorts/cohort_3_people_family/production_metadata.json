@@ -1,0 +1,36 @@
+{
+  "cohort_id": 3,
+  "cohort_name": "cohort_3_people_family",
+  "cohort_title": "Cohort 3: People, Family & Social Roles",
+  "num_classes": 10,
+  "class_to_id": {
+    "mother": 0,
+    "woman": 1,
+    "man": 2,
+    "brother": 3,
+    "daughter": 4,
+    "cousin": 5,
+    "family": 6,
+    "doctor": 7,
+    "secretary": 8,
+    "deaf": 9
+  },
+  "id_to_class": {
+    "0": "mother",
+    "1": "woman",
+    "2": "man",
+    "3": "brother",
+    "4": "daughter",
+    "5": "cousin",
+    "6": "family",
+    "7": "doctor",
+    "8": "secretary",
+    "9": "deaf"
+  },
+  "test_metrics": {
+    "top1": 0.7272727272727273,
+    "top3": 0.8181818181818182,
+    "top5": 0.9090909090909091
+  },
+  "train_duration_sec": 8.2
+}

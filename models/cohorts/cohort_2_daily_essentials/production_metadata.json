@@ -1,0 +1,36 @@
+{
+  "cohort_id": 2,
+  "cohort_name": "cohort_2_daily_essentials",
+  "cohort_title": "Cohort 2: Daily Communication & Core Action Signs",
+  "num_classes": 10,
+  "class_to_id": {
+    "yes": 0,
+    "no": 1,
+    "help": 2,
+    "good": 3,
+    "bad": 4,
+    "go": 5,
+    "wait": 6,
+    "call": 7,
+    "thanksgiving": 8,
+    "what": 9
+  },
+  "id_to_class": {
+    "0": "yes",
+    "1": "no",
+    "2": "help",
+    "3": "good",
+    "4": "bad",
+    "5": "go",
+    "6": "wait",
+    "7": "call",
+    "8": "thanksgiving",
+    "9": "what"
+  },
+  "test_metrics": {
+    "top1": 0.625,
+    "top3": 0.8333333333333334,
+    "top5": 0.9166666666666666
+  },
+  "train_duration_sec": 7.7
+}

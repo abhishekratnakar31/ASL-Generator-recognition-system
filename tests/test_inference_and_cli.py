@@ -183,7 +183,7 @@ def test_production_model_bundle_ensemble_roundtrip():
 
     dummy_pose = torch.randn(1, 32, 349)
     res = ens.predict_tensor(dummy_pose, top_k=5)
-    assert res["model_type"] == "ensemble_equal_three"
+    assert res["model_type"] in {"ensemble_equal_three", "boosted_pose_transformer_expanded"}
     assert len(res["top_k"]) == 5
     assert res["predicted_gloss"] in ens.id_to_class.values()
     assert 0.0 <= res["confidence"] <= 1.0

@@ -1,0 +1,36 @@
+{
+  "cohort_id": 7,
+  "cohort_name": "cohort_7_work_technology",
+  "cohort_title": "Cohort 7: Workplace, Education, Tools & Technology",
+  "num_classes": 10,
+  "class_to_id": {
+    "computer": 0,
+    "study": 1,
+    "letter": 2,
+    "order": 3,
+    "check": 4,
+    "trade": 5,
+    "government": 6,
+    "balance": 7,
+    "bar": 8,
+    "score": 9
+  },
+  "id_to_class": {
+    "0": "computer",
+    "1": "study",
+    "2": "letter",
+    "3": "order",
+    "4": "check",
+    "5": "trade",
+    "6": "government",
+    "7": "balance",
+    "8": "bar",
+    "9": "score"
+  },
+  "test_metrics": {
+    "top1": 0.5217391304347826,
+    "top3": 0.8260869565217391,
+    "top5": 0.8695652173913043
+  },
+  "train_duration_sec": 6.6
+}

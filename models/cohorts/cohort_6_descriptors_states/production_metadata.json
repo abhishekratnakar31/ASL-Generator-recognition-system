@@ -1,0 +1,36 @@
+{
+  "cohort_id": 6,
+  "cohort_name": "cohort_6_descriptors_states",
+  "cohort_title": "Cohort 6: Physical Descriptors & Bodily States",
+  "num_classes": 10,
+  "class_to_id": {
+    "hot": 0,
+    "cold": 1,
+    "white": 2,
+    "black": 3,
+    "full": 4,
+    "short": 5,
+    "tall": 6,
+    "thin": 7,
+    "fat": 8,
+    "far": 9
+  },
+  "id_to_class": {
+    "0": "hot",
+    "1": "cold",
+    "2": "white",
+    "3": "black",
+    "4": "full",
+    "5": "short",
+    "6": "tall",
+    "7": "thin",
+    "8": "fat",
+    "9": "far"
+  },
+  "test_metrics": {
+    "top1": 0.5217391304347826,
+    "top3": 0.782608695652174,
+    "top5": 0.8695652173913043
+  },
+  "train_duration_sec": 7.7
+}

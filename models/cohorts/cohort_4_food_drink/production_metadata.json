@@ -1,0 +1,36 @@
+{
+  "cohort_id": 4,
+  "cohort_name": "cohort_4_food_drink",
+  "cohort_title": "Cohort 4: Food, Beverage & Dining",
+  "num_classes": 10,
+  "class_to_id": {
+    "drink": 0,
+    "delicious": 1,
+    "apple": 2,
+    "candy": 3,
+    "pizza": 4,
+    "corn": 5,
+    "orange": 6,
+    "sweet": 7,
+    "toast": 8,
+    "fish": 9
+  },
+  "id_to_class": {
+    "0": "drink",
+    "1": "delicious",
+    "2": "apple",
+    "3": "candy",
+    "4": "pizza",
+    "5": "corn",
+    "6": "orange",
+    "7": "sweet",
+    "8": "toast",
+    "9": "fish"
+  },
+  "test_metrics": {
+    "top1": 0.375,
+    "top3": 0.5833333333333334,
+    "top5": 0.75
+  },
+  "train_duration_sec": 6.5
+}

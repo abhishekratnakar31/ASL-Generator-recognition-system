@@ -113,32 +113,49 @@ class ASLInferenceService:
 
         if is_pose:
             from src.models.multimodal.pose_multimodal_model import (
+                PoseBoostedASLModel,
                 PoseVisualMultimodalModel,
             )
 
-            mode = str(
-                model_cfg.get("mode", "pose_language" if is_multimodal else "pose_only")
+            is_boosted = (
+                "classifier.weight" in state_dict
+                or "pose_encoder.pool.attn.0.weight" in state_dict
             )
-            backbone_type = str(model_cfg.get("backbone", "transformer"))
-            use_cos = bool(
-                model_cfg.get("use_cosine_classifier", False)
-                or any("classifier_head.1.logit_scale" in k for k in state_dict)
-            )
-            model = PoseVisualMultimodalModel(
-                num_classes=num_classes,
-                pose_dim=int(model_cfg.get("pose_dim", 349)),
-                visual_dim=int(model_cfg.get("visual_dim", 2048)),
-                text_dim=int(vocab_tensor.size(1)) if vocab_tensor is not None else 384,
-                hidden_dim=int(model_cfg.get("hidden_dim", 192)),
-                embed_dim=int(model_cfg.get("embed_dim", 192)),
-                dropout=float(model_cfg.get("dropout", 0.35)),
-                mode=mode,
-                backbone=backbone_type,
-                use_cosine_classifier=use_cos,
-            )
-            model.load_state_dict(state_dict, strict=True)
-            model_type = f"pose_{mode}"
-            backbone = None
+            if is_boosted:
+                model = PoseBoostedASLModel(
+                    num_classes=num_classes,
+                    pose_dim=int(model_cfg.get("pose_dim", 349)),
+                    hidden_dim=int(model_cfg.get("hidden_dim", 192)),
+                    embed_dim=int(model_cfg.get("embed_dim", 192)),
+                    dropout=float(model_cfg.get("dropout", 0.35)),
+                )
+                model.load_state_dict(state_dict, strict=True)
+                model_type = "pose_pose_only"
+                backbone = None
+            else:
+                mode = str(
+                    model_cfg.get("mode", "pose_language" if is_multimodal else "pose_only")
+                )
+                backbone_type = str(model_cfg.get("backbone", "transformer"))
+                use_cos = bool(
+                    model_cfg.get("use_cosine_classifier", False)
+                    or any("classifier_head.1.logit_scale" in k for k in state_dict)
+                )
+                model = PoseVisualMultimodalModel(
+                    num_classes=num_classes,
+                    pose_dim=int(model_cfg.get("pose_dim", 349)),
+                    visual_dim=int(model_cfg.get("visual_dim", 2048)),
+                    text_dim=int(vocab_tensor.size(1)) if vocab_tensor is not None else 384,
+                    hidden_dim=int(model_cfg.get("hidden_dim", 192)),
+                    embed_dim=int(model_cfg.get("embed_dim", 192)),
+                    dropout=float(model_cfg.get("dropout", 0.35)),
+                    mode=mode,
+                    backbone=backbone_type,
+                    use_cosine_classifier=use_cos,
+                )
+                model.load_state_dict(state_dict, strict=True)
+                model_type = f"pose_{mode}"
+                backbone = None
         elif is_multimodal:
             model = MultimodalASLModel(
                 num_classes=num_classes,
@@ -476,6 +493,7 @@ class ASLEnsembleService:
         weights: dict[str, float] | None = None,
         id_to_class: dict[int, str] | None = None,
         pose_extractor: PoseExtractor | None = None,
+        model_type: str | None = None,
     ) -> None:
         if not services:
             raise ValueError("ASLEnsembleService requires at least one member service.")
@@ -490,7 +508,7 @@ class ASLEnsembleService:
         first_svc = next(iter(services.values()))
         self.id_to_class = id_to_class or first_svc.id_to_class
         self.device = first_svc.device
-        self.model_type = "ensemble_equal_three"
+        self.model_type = model_type or "ensemble_equal_three"
         self._pose_extractor = pose_extractor
         self.num_frames = first_svc.num_frames
 
@@ -520,9 +538,14 @@ class ASLEnsembleService:
         meta_path = b_dir / "production_metadata.json"
 
         weights: dict[str, float] = {}
+        winning_name = "boosted_pose_transformer_expanded"
         if cfg_path.is_file():
             cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
             weights = {str(k): float(v) for k, v in cfg_data.get("weights", {}).items()}
+            winning_name = cfg_data.get("winning_ensemble_name", winning_name)
+        elif meta_path.is_file():
+            meta_data = json.loads(meta_path.read_text(encoding="utf-8"))
+            winning_name = meta_data.get("winning_model_id", winning_name)
 
         id_to_class: dict[int, str] | None = None
         if meta_path.is_file():
@@ -548,7 +571,7 @@ class ASLEnsembleService:
                 f"No valid checkpoints could be loaded from bundle: {b_dir}"
             )
 
-        return cls(services=services, weights=weights, id_to_class=id_to_class)
+        return cls(services=services, weights=weights, id_to_class=id_to_class, model_type=winning_name)
 
     @torch.inference_mode()
     def predict_tensor(

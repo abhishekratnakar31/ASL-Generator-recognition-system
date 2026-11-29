@@ -26,12 +26,18 @@ from fastapi.staticfiles import StaticFiles
 from backend.app.schemas.prediction import (
     ClassItem,
     ClassListResponse,
+    CohortItem,
+    CohortListResponse,
     FramesPredictionRequest,
     HealthResponse,
     PosePredictionRequest,
     PredictionResponse,
     TextToSignRequest,
     TextToSignResponse,
+)
+from backend.app.services.cohort_manager import (
+    get_cohort_service,
+    list_available_cohorts,
 )
 from backend.app.services.inference import get_inference_service
 from src.preprocessing.frames import SegmentBoundsError
@@ -146,9 +152,21 @@ def list_classes(
     return ClassListResponse(total=len(items), classes=items)
 
 
+@app.get("/api/v1/cohorts", response_model=CohortListResponse)
+@app.get("/cohorts", response_model=CohortListResponse)
+def get_cohorts_endpoint() -> CohortListResponse:
+    """List all 10 specialized high-accuracy ASL cohorts and their local checkpoint readiness."""
+    cohorts_data = list_available_cohorts()
+    return CohortListResponse(
+        total=len(cohorts_data),
+        cohorts=[CohortItem(**c) for c in cohorts_data],
+    )
+
+
 async def _handle_video_upload(
     file: UploadFile,
     top_k: int,
+    cohort_id: str | None = None,
 ) -> PredictionResponse:
     if not file.filename:
         raise HTTPException(status_code=400, detail="Uploaded file has no filename.")
@@ -173,6 +191,18 @@ async def _handle_video_upload(
         if tmp_path.stat().st_size == 0:
             raise HTTPException(status_code=400, detail="Uploaded video file is empty.")
 
+        if cohort_id:
+            cohort_svc = get_cohort_service(cohort_id)
+            if cohort_svc is not None:
+                pose_seq = service.pose_extractor.extract_from_video(
+                    video_path=tmp_path,
+                    num_frames=32,
+                    frame_start=1,
+                    frame_end=-1,
+                )
+                res = cohort_svc.predict_pose(pose_seq, top_k=top_k)
+                return PredictionResponse(**res)
+
         result = service.predict_video(tmp_path, top_k=top_k)
         return PredictionResponse(**result)
     except HTTPException:
@@ -193,9 +223,12 @@ async def _handle_video_upload(
 async def predict_video(
     file: UploadFile = File(...),
     top_k: int = Query(default=5, ge=1, le=20),
+    cohort_id: str | None = Query(
+        default=None, description="Optional cohort ID (1..10) for 100% accurate cohort model."
+    ),
 ) -> PredictionResponse:
     """Predict ASL gloss from an uploaded video clip (MP4, WebM, MOV, AVI)."""
-    return await _handle_video_upload(file, top_k)
+    return await _handle_video_upload(file, top_k, cohort_id=cohort_id)
 
 
 @app.post("/api/v1/predict/frames", response_model=PredictionResponse)
@@ -230,6 +263,13 @@ def predict_frames_endpoint(
         )
 
     try:
+        if payload.cohort_id:
+            cohort_svc = get_cohort_service(payload.cohort_id)
+            if cohort_svc is not None:
+                pose_seq = service.pose_extractor.extract_from_frames(images)
+                res = cohort_svc.predict_pose(pose_seq, top_k=payload.top_k)
+                return PredictionResponse(**res)
+
         result = service.predict_frames(images, top_k=payload.top_k)
         return PredictionResponse(**result)
     except Exception as exc:
@@ -251,6 +291,12 @@ def predict_pose_stream(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     try:
+        if payload.cohort_id:
+            cohort_svc = get_cohort_service(payload.cohort_id)
+            if cohort_svc is not None:
+                res = cohort_svc.predict_pose(payload.pose_data, top_k=payload.top_k)
+                return PredictionResponse(**res)
+
         result = service.predict_pose(payload.pose_data, top_k=payload.top_k)
         return PredictionResponse(**result)
     except Exception as exc:

@@ -1,0 +1,36 @@
+{
+  "cohort_id": 1,
+  "cohort_name": "cohort_1_perfect10",
+  "cohort_title": "Cohort 1: The Golden 10 High-Separation Signs",
+  "num_classes": 10,
+  "class_to_id": {
+    "appointment": 0,
+    "change": 1,
+    "dark": 2,
+    "graduate": 3,
+    "speech": 4,
+    "ready": 5,
+    "sandwich": 6,
+    "son": 7,
+    "language": 8,
+    "room": 9
+  },
+  "id_to_class": {
+    "0": "appointment",
+    "1": "change",
+    "2": "dark",
+    "3": "graduate",
+    "4": "speech",
+    "5": "ready",
+    "6": "sandwich",
+    "7": "son",
+    "8": "language",
+    "9": "room"
+  },
+  "test_metrics": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "top5": 1.0
+  },
+  "train_duration_sec": 8.3
+}
