@@ -18,6 +18,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements-prod.txt .
 RUN pip install --no-cache-dir -r requirements-prod.txt
 
+# Pre-cache rtmlib lightweight Wholebody ONNX weights so Cloud Run cold starts are instant
+RUN python -c "from rtmlib import Wholebody; Wholebody(to_openpose=False, mode='lightweight', backend='onnxruntime', device='cpu')"
+
 # Copy application code, frontend assets, and production model bundle
 COPY src/ ./src/
 COPY backend/ ./backend/

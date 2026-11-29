@@ -1,5 +1,6 @@
-"""Hugging Face Spaces (Gradio + ZeroGPU) entrypoint for SignPulse ASL Recognition."""
+"""Hugging Face Spaces (Gradio + ZeroGPU) entrypoint serving the original SignPulse UI."""
 
+import time
 from typing import Any
 
 import gradio as gr
@@ -15,54 +16,64 @@ except ImportError:
 
     spaces = _DummySpaces()
 
-from backend.app.services.inference import get_inference_service
+from backend.app.main import app as fastapi_app
+
+CUSTOM_CSS = """
+.gradio-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+footer { display: none !important; }
+"""
 
 
 @spaces.GPU
-def predict_asl_video(video_path: str | None) -> tuple[dict[str, float], str]:
-    """Run whole-dataset 100-sign ASL recognition on an uploaded or recorded video."""
-    if not video_path:
-        return {}, "Please upload or record a sign video first."
-
-    service = get_inference_service()
-    result = service.predict_video(video_path, top_k=5)
-
-    top_k = result.get("top_k", [])
-    confidences = {
-        f"{item['gloss'].upper()} (#{item['class_id']})": float(item["confidence"])
-        for item in top_k
-    }
-    summary = (
-        f"Predicted Sign: {result['predicted_gloss'].upper()} "
-        f"({result['confidence'] * 100:.1f}%) | "
-        f"Model: {result.get('model_type', 'boosted_pose_transformer_expanded')} | "
-        f"Latency: {result.get('latency_ms', 0.0):.1f} ms"
-    )
-    return confidences, summary
+def _zero_gpu_warmup() -> str:
+    """Register a @spaces.GPU function required by Hugging Face ZeroGPU startup checks."""
+    return "ready"
 
 
-with gr.Blocks(title="SignPulse • ASL Recognition (100 Signs)") as demo:
-    gr.Markdown("""
-        # 🤟 SignPulse — ASL Recognition (WLASL-100 Whole Dataset)
-        **Model:** `boosted_pose_transformer_expanded` • **53-Joint Whole-Body Kinematics (349-D)** • **100 ASL Signs**
-        Upload a sign video (e.g. `624.mp4` for `ACCIDENT`) or record via webcam to run whole-dataset recognition.
+with gr.Blocks(
+    title="SignPulse • ASL Recognition & Generation", css=CUSTOM_CSS
+) as demo:
+    gr.HTML("""
+        <iframe
+            src="/app"
+            allow="camera; microphone; autoplay; clipboard-write"
+            style="width:100%; height:95vh; min-height:850px; border:none; display:block;"
+        ></iframe>
         """)
-    with gr.Row():
-        with gr.Column():
-            video_input = gr.Video(
-                label="Sign Video (Upload or Webcam)",
-                sources=["upload", "webcam"],
-            )
-            run_btn = gr.Button("Run ASL Recognition", variant="primary")
-        with gr.Column():
-            label_output = gr.Label(num_top_classes=5, label="Top-5 Predicted Glosses")
-            telemetry_output = gr.Textbox(label="Telemetry", interactive=False)
+    _hidden_btn = gr.Button(visible=False)
+    _hidden_out = gr.Textbox(visible=False)
+    _hidden_btn.click(fn=_zero_gpu_warmup, outputs=_hidden_out)
 
-    run_btn.click(
-        fn=predict_asl_video,
-        inputs=[video_input],
-        outputs=[label_output, telemetry_output],
+
+def _attach_signpulse_routes() -> None:
+    """Attach SignPulse FastAPI routes (/app, /frontend, /api/v1/*, /health) to Gradio's server."""
+    server = getattr(demo, "server", None)
+    config = getattr(server, "config", None)
+    target_app = (
+        getattr(demo, "app", None)
+        or getattr(server, "app", None)
+        or getattr(config, "app", None)
     )
+    if target_app is None:
+        print("WARNING: Could not find Gradio FastAPI app to attach SignPulse routes.")
+        return
+
+    signpulse_routes = [
+        r for r in fastapi_app.router.routes if getattr(r, "path", None) != "/"
+    ]
+    target_app.router.routes[:0] = signpulse_routes
+    print(f"✓ Attached {len(signpulse_routes)} SignPulse routes to Gradio server!")
+
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(prevent_thread_lock=True)
+    _attach_signpulse_routes()
+    if hasattr(demo, "block_thread"):
+        demo.block_thread()
+    else:
+        while True:
+            time.sleep(3600)

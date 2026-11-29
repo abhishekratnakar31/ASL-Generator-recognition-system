@@ -30,7 +30,7 @@ def main() -> None:
         repo_id=REPO_ID,
         repo_type="space",
         ignore_patterns=IGNORE_PATTERNS,
-        commit_message="Deploy SignPulse ASL Recognition to Hugging Face Spaces",
+        commit_message="Deploy original SignPulse Web UI to Hugging Face Spaces",
     )
     print("Upload complete! Check your Space at:")
     print(f"https://huggingface.co/spaces/{REPO_ID}")
@@ -38,3 +38,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
