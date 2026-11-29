@@ -15,7 +15,7 @@ Covers all 100 signs across 10 balanced, mutually-exclusive cohorts:
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 # Define the full 10-Cohort partition of all 100 signs
 COHORTS: Dict[int, Dict[str, Any]] = {
@@ -26,8 +26,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Maximum physical corridor separation & distinct kinematic signatures",
         "file_slug": "01_cohort1_golden10_high_accuracy.ipynb",
         "glosses": [
-            "appointment", "change", "dark", "graduate", "speech",
-            "ready", "sandwich", "son", "language", "room",
+            "appointment",
+            "change",
+            "dark",
+            "graduate",
+            "speech",
+            "ready",
+            "sandwich",
+            "son",
+            "language",
+            "room",
         ],
         "notes": [
             ("APPOINTMENT", "Wrist strike gesture on dorsal surface"),
@@ -49,8 +57,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Essential everyday conversational dialogue and high-frequency communication",
         "file_slug": "02_cohort2_daily_essentials.ipynb",
         "glosses": [
-            "yes", "no", "help", "good", "bad",
-            "go", "wait", "call", "thanksgiving", "what",
+            "yes",
+            "no",
+            "help",
+            "good",
+            "bad",
+            "go",
+            "wait",
+            "call",
+            "thanksgiving",
+            "what",
         ],
         "notes": [
             ("YES", "Fist nod pivoting at wrist"),
@@ -72,8 +88,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Gender distinctions (forehead vs chin), familial references, and identities",
         "file_slug": "03_cohort3_people_family.ipynb",
         "glosses": [
-            "mother", "woman", "man", "brother", "daughter",
-            "cousin", "family", "doctor", "secretary", "deaf",
+            "mother",
+            "woman",
+            "man",
+            "brother",
+            "daughter",
+            "cousin",
+            "family",
+            "doctor",
+            "secretary",
+            "deaf",
         ],
         "notes": [
             ("MOTHER", "5-hand thumb tapping chin twice"),
@@ -95,8 +119,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Perioral gestures, chewing, biting, and eating kinematics",
         "file_slug": "04_cohort4_food_drink.ipynb",
         "glosses": [
-            "drink", "delicious", "apple", "candy", "pizza",
-            "corn", "orange", "sweet", "toast", "fish",
+            "drink",
+            "delicious",
+            "apple",
+            "candy",
+            "pizza",
+            "corn",
+            "orange",
+            "sweet",
+            "toast",
+            "fish",
         ],
         "notes": [
             ("DRINK", "'C' hand tipping cup to lips"),
@@ -118,8 +150,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "High-velocity hand sweeps, directional transit movements, and spatial verbs",
         "file_slug": "05_cohort5_actions_motion.ipynb",
         "glosses": [
-            "walk", "play", "move", "take", "give",
-            "leave", "tell", "like", "argue", "cry",
+            "walk",
+            "play",
+            "move",
+            "take",
+            "give",
+            "leave",
+            "tell",
+            "like",
+            "argue",
+            "cry",
         ],
         "notes": [
             ("WALK", "Inverted V-hands stepping alternately"),
@@ -141,8 +181,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Temperature reactions, color strokes, dimensional scaling, and distance",
         "file_slug": "06_cohort6_descriptors_states.ipynb",
         "glosses": [
-            "hot", "cold", "white", "black", "full",
-            "short", "tall", "thin", "fat", "far",
+            "hot",
+            "cold",
+            "white",
+            "black",
+            "full",
+            "short",
+            "tall",
+            "thin",
+            "fat",
+            "far",
         ],
         "notes": [
             ("HOT", "Clawed hand from mouth turning outward abruptly"),
@@ -164,8 +212,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Fine-grained finger dexterity, structured tool signs, academic & organizational gestures",
         "file_slug": "07_cohort7_work_technology.ipynb",
         "glosses": [
-            "computer", "study", "letter", "order", "check",
-            "trade", "government", "balance", "bar", "score",
+            "computer",
+            "study",
+            "letter",
+            "order",
+            "check",
+            "trade",
+            "government",
+            "balance",
+            "bar",
+            "score",
         ],
         "notes": [
             ("COMPUTER", "'C' hand undulating up forearm"),
@@ -187,8 +243,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Forward/backward timeline axes relative to shoulder, intervals, and conceptual frames",
         "file_slug": "08_cohort8_temporal_sequences.ipynb",
         "glosses": [
-            "before", "last", "later", "soon", "thursday",
-            "delay", "many", "perspective", "example", "theory",
+            "before",
+            "last",
+            "later",
+            "soon",
+            "thursday",
+            "delay",
+            "many",
+            "perspective",
+            "example",
+            "theory",
         ],
         "notes": [
             ("BEFORE", "Flat hand waving backward over shoulder"),
@@ -210,8 +274,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Embodied pantomimic gestures, animal representations, sports kinetics, everyday items",
         "file_slug": "09_cohort9_nature_sports.ipynb",
         "glosses": [
-            "bird", "dog", "snow", "environment", "basketball",
-            "bowling", "blanket", "bed", "shirt", "champion",
+            "bird",
+            "dog",
+            "snow",
+            "environment",
+            "basketball",
+            "bowling",
+            "blanket",
+            "bed",
+            "shirt",
+            "champion",
         ],
         "notes": [
             ("BIRD", "Index finger and thumb forming beak opening/closing at mouth"),
@@ -233,8 +305,16 @@ COHORTS: Dict[int, Dict[str, Any]] = {
         "theme": "Inquisitive question signs, forehead mental verbs, and affective facial reactions",
         "file_slug": "10_cohort10_cognition_reactions.ipynb",
         "glosses": [
-            "who", "why", "laugh", "cool", "silly",
-            "interest", "convince", "cheat", "accident", "because",
+            "who",
+            "why",
+            "laugh",
+            "cool",
+            "silly",
+            "interest",
+            "convince",
+            "cheat",
+            "accident",
+            "because",
         ],
         "notes": [
             ("WHO", "Index finger wiggling in front of puckered mouth"),
@@ -261,7 +341,9 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
     glosses = c_info["glosses"]
     notes = c_info["notes"]
 
-    notes_md = "\n".join([f"{i+1}. **`{g.upper()}`** ({desc})" for i, (g, desc) in enumerate(notes)])
+    notes_md = "\n".join(
+        [f"{i+1}. **`{g.upper()}`** ({desc})" for i, (g, desc) in enumerate(notes)]
+    )
     glosses_code = ",\n".join([f'    "{g}",' for g in glosses])
 
     cells = [
@@ -352,7 +434,7 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
             "outputs": [],
             "source": [
                 f"# The 10 Target Signs for Cohort {cid}\n",
-                f'COHORT_ID = {cid}\n',
+                f"COHORT_ID = {cid}\n",
                 f'COHORT_NAME = "{cname}"\n',
                 "SELECTED_GLOSSES = [\n",
                 glosses_code + "\n",
@@ -484,7 +566,7 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
                 '        PROJECT_ROOT / "voxel51_wlasl100",\n',
                 '        Path("/content/drive/MyDrive/ASL-Recognition/voxel51_wlasl100"),\n',
                 '        Path("./voxel51_wlasl100"),\n',
-                '        PROJECT_ROOT,\n',
+                "        PROJECT_ROOT,\n",
                 "    ]\n",
                 "    feat_dir, meta_file = None, None\n",
                 "    for r in search_roots:\n",
@@ -742,7 +824,7 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
             "cell_type": "markdown",
             "metadata": {},
             "source": [
-                f"## 7. Official Test-Set Evaluation & 10-Class Confusion Matrix"
+                "## 7. Official Test-Set Evaluation & 10-Class Confusion Matrix"
             ],
         },
         {
@@ -807,7 +889,7 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
             "cell_type": "markdown",
             "metadata": {},
             "source": [
-                f"## 8. Export Production Checkpoint & Metadata Bundle\n",
+                "## 8. Export Production Checkpoint & Metadata Bundle\n",
                 "\n",
                 f"Save the model weights, metadata dictionary, and class mappings to `models/cohorts/{cname}/`.",
             ],
@@ -894,9 +976,9 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
                 "\n",
                 "prediction = predict_cohort_sign(sample_pose)\n",
                 'print(f"True Sign:      {true_label}")\n',
-                'print(f"Predicted Sign: {prediction[\'predicted_gloss\']} ({prediction[\'confidence\']}% confidence)")\n',
-                'print(f"Top-3 Ladder:   {prediction[\'top_candidates\']}")\n',
-                'print(f"Latency:        {prediction[\'latency_ms\']} ms")',
+                "print(f\"Predicted Sign: {prediction['predicted_gloss']} ({prediction['confidence']}% confidence)\")\n",
+                "print(f\"Top-3 Ladder:   {prediction['top_candidates']}\")\n",
+                "print(f\"Latency:        {prediction['latency_ms']} ms\")",
             ],
         },
     ]
@@ -904,7 +986,11 @@ def build_single_cohort_notebook(c_info: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "cells": cells,
         "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
             "language_info": {
                 "codemirror_mode": {"name": "ipython", "version": 3},
                 "file_extension": ".py",
@@ -1039,7 +1125,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
             "metadata": {},
             "outputs": [],
             "source": [
-                f"# Complete Registry of 100 Signs Across 10 Cohorts\n",
+                "# Complete Registry of 100 Signs Across 10 Cohorts\n",
                 f"COHORTS_REGISTRY = {registry_json_str}\n",
                 "# Normalize keys to integers to allow int or string indexing\n",
                 "COHORTS_REGISTRY = {int(k): v for k, v in COHORTS_REGISTRY.items()}\n",
@@ -1061,8 +1147,8 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
                 "\n",
                 'print(f"Queued {len(cohort_run_list)} Cohort(s) for Training: {cohort_run_list}")\n',
                 "for cid in cohort_run_list:\n",
-                '    c = COHORTS_REGISTRY[int(cid)]\n',
-                '    print(f"  • Cohort {cid}: {c[\'title\']} ({len(c[\'glosses\'])} signs)")',
+                "    c = COHORTS_REGISTRY[int(cid)]\n",
+                "    print(f\"  • Cohort {cid}: {c['title']} ({len(c['glosses'])} signs)\")",
             ],
         },
         {
@@ -1206,7 +1292,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
             "source": [
                 "## 4. Master Multi-Cohort Training & Validation Loop\n",
                 "\n",
-                "Executes high-density training for each selected cohort, computes confusion matrices, and exports production bundles to Google Drive."
+                "Executes high-density training for each selected cohort, computes confusion matrices, and exports production bundles to Google Drive.",
             ],
         },
         {
@@ -1222,7 +1308,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
                 '        PROJECT_ROOT / "voxel51_wlasl100",\n',
                 '        Path("/content/drive/MyDrive/ASL-Recognition/voxel51_wlasl100"),\n',
                 '        Path("./voxel51_wlasl100"),\n',
-                '        PROJECT_ROOT,\n',
+                "        PROJECT_ROOT,\n",
                 "    ]\n",
                 "    feat_dir, meta_file = None, None\n",
                 "    for r in search_roots:\n",
@@ -1297,9 +1383,9 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
                 "cohort_results = []\n",
                 "EPOCHS = 50\n",
                 "\n",
-                "print(f\"======================================================================\")\n",
-                "print(f\"STARTING MASTER TRAINING PIPELINE FOR {len(cohort_run_list)} COHORT(S)\")\n",
-                "print(f\"======================================================================\")\n",
+                'print(f"======================================================================")\n',
+                'print(f"STARTING MASTER TRAINING PIPELINE FOR {len(cohort_run_list)} COHORT(S)")\n',
+                'print(f"======================================================================")\n',
                 "\n",
                 "for run_idx, cid in enumerate(cohort_run_list, 1):\n",
                 "    cid_int = int(cid)\n",
@@ -1311,7 +1397,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
                 "    c2i = {g: i for i, g in enumerate(c_glosses)}\n",
                 "    i2c = {i: g for i, g in enumerate(c_glosses)}\n",
                 "    \n",
-                "    print(f\"\\n>>> [{run_idx}/{len(cohort_run_list)}] Training Cohort {cid}: {c_title} ({c_name})\")\n",
+                '    print(f"\\n>>> [{run_idx}/{len(cohort_run_list)}] Training Cohort {cid}: {c_title} ({c_name})")\n',
                 "    X_tr, y_tr, X_va, y_va, X_te, y_te = get_cohort_data(cid, c_glosses)\n",
                 "    \n",
                 "    train_loader = DataLoader(ASLCohortDataset(X_tr, y_tr, augment=True, mult=2), batch_size=16, shuffle=True)\n",
@@ -1331,7 +1417,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
                 "        for bx, by in train_loader:\n",
                 "            bx, by = bx.to(DEVICE), by.to(DEVICE)\n",
                 "            optimizer.zero_grad()\n",
-                '            out = model(bx)\n',
+                "            out = model(bx)\n",
                 '            loss = F.cross_entropy(out["logits"], by, label_smoothing=0.05)\n',
                 "            loss.backward()\n",
                 "            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)\n",
@@ -1419,7 +1505,7 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
             "source": [
                 "## 5. Master Scoreboard Across All Trained Cohorts\n",
                 "\n",
-                "Official evaluation scoreboard displaying test accuracy and export paths across the entire vocabulary."
+                "Official evaluation scoreboard displaying test accuracy and export paths across the entire vocabulary.",
             ],
         },
         {
@@ -1446,7 +1532,11 @@ def build_master_cohort_trainer() -> Dict[str, Any]:
     return {
         "cells": cells,
         "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
             "language_info": {
                 "codemirror_mode": {"name": "ipython", "version": 3},
                 "file_extension": ".py",
@@ -1473,7 +1563,9 @@ def main():
     master_nb = build_master_cohort_trainer()
     master_path = dest_dir / "00_master_cohort_trainer.ipynb"
     master_path.write_text(json.dumps(master_nb, indent=2), encoding="utf-8")
-    (mirror_dir / master_path.name).write_text(json.dumps(master_nb, indent=2), encoding="utf-8")
+    (mirror_dir / master_path.name).write_text(
+        json.dumps(master_nb, indent=2), encoding="utf-8"
+    )
     print(f"Generated Master Notebook: {master_path} ({len(master_nb['cells'])} cells)")
 
     # 2. Generate Individual Cohort Notebooks (1 through 10)
@@ -1482,11 +1574,14 @@ def main():
         fpath = dest_dir / c_info["file_slug"]
         fpath.write_text(json.dumps(nb, indent=2), encoding="utf-8")
         (mirror_dir / fpath.name).write_text(json.dumps(nb, indent=2), encoding="utf-8")
-        print(f"Generated Cohort {cid:02d} Notebook: {fpath} ({len(nb['cells'])} cells)")
+        print(
+            f"Generated Cohort {cid:02d} Notebook: {fpath} ({len(nb['cells'])} cells)"
+        )
 
-    print(f"\nAll 11 cohort notebooks generated successfully in '{dest_dir}' and mirrored to '{mirror_dir}'.")
+    print(
+        f"\nAll 11 cohort notebooks generated successfully in '{dest_dir}' and mirrored to '{mirror_dir}'."
+    )
 
 
 if __name__ == "__main__":
     main()
-

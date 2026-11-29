@@ -229,7 +229,9 @@ def trim_static_pose_frames(
 
     # Velocity slice is at indices 190..296 (53 joints * 2)
     vel_slice = arr[:, 190:296]
-    speed = np.linalg.norm(vel_slice.reshape(-1, NUM_ASL_KEYPOINTS, 2), axis=-1).mean(axis=-1)
+    speed = np.linalg.norm(vel_slice.reshape(-1, NUM_ASL_KEYPOINTS, 2), axis=-1).mean(
+        axis=-1
+    )
     max_speed = float(np.max(speed))
     if max_speed < threshold:
         return arr

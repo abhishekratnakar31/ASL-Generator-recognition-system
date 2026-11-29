@@ -25,7 +25,7 @@ def create_code_cell(source_code: str) -> dict:
         "execution_count": None,
         "metadata": {},
         "outputs": [],
-        "source": [line + "\n" for line in source_code.strip().split("\n")]
+        "source": [line + "\n" for line in source_code.strip().split("\n")],
     }
 
 
@@ -33,7 +33,7 @@ def create_markdown_cell(source_md: str) -> dict:
     return {
         "cell_type": "markdown",
         "metadata": {},
-        "source": [line + "\n" for line in source_md.strip().split("\n")]
+        "source": [line + "\n" for line in source_md.strip().split("\n")],
     }
 
 
@@ -783,19 +783,13 @@ print("✓ Saved production metadata to:", MODEL_OUT_DIR / "production_metadata.
         "metadata": {
             "colab": {
                 "name": "07_wlasl100_boosted_master_trainer.ipynb",
-                "provenance": []
+                "provenance": [],
             },
-            "kernelspec": {
-                "display_name": "Python 3",
-                "name": "python3"
-            },
-            "language_info": {
-                "name": "python",
-                "version": "3.10"
-            }
+            "kernelspec": {"display_name": "Python 3", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.10"},
         },
         "nbformat": 4,
-        "nbformat_minor": 0
+        "nbformat_minor": 0,
     }
 
     out_file = Path("notebooks/07_wlasl100_boosted_master_trainer.ipynb")
@@ -807,4 +801,3 @@ print("✓ Saved production metadata to:", MODEL_OUT_DIR / "production_metadata.
 
 if __name__ == "__main__":
     build_notebook()
-

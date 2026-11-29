@@ -1,8 +1,7 @@
 """Cohort Pose Transformer model and inference service for high-density ASL cohorts."""
 
-import math
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import torch
@@ -72,7 +71,9 @@ class CohortInferenceService:
         self.id_to_class = {int(k): str(v) for k, v in id_to_class.items()}
         self.metadata = cohort_metadata
         self.device = device
-        self.model_type = f"cohort_transformer_{cohort_metadata.get('cohort_name', '10class')}"
+        self.model_type = (
+            f"cohort_transformer_{cohort_metadata.get('cohort_name', '10class')}"
+        )
 
     @classmethod
     def from_directory(
@@ -90,19 +91,20 @@ class CohortInferenceService:
         dev = device or torch.device(
             "cuda"
             if torch.cuda.is_available()
-            else "mps"
-            if torch.backends.mps.is_available()
-            else "cpu"
+            else "mps" if torch.backends.mps.is_available() else "cpu"
         )
 
         checkpoint = torch.load(ckpt_file, map_location=dev)
         meta = {}
         if meta_file.is_file():
             import json
+
             with open(meta_file, encoding="utf-8") as f:
                 meta = json.load(f)
 
-        num_classes = checkpoint.get("num_classes", len(checkpoint.get("id_to_class", {}))) or 10
+        num_classes = (
+            checkpoint.get("num_classes", len(checkpoint.get("id_to_class", {}))) or 10
+        )
         class_to_id = checkpoint.get("class_to_id", meta.get("class_to_id", {}))
         id_to_class = checkpoint.get("id_to_class", meta.get("id_to_class", {}))
 
@@ -132,6 +134,7 @@ class CohortInferenceService:
     ) -> Dict[str, Any]:
         """Direct sub-20ms inference on (32, 349) keypoint kinematic sequence."""
         import time
+
         t0 = time.perf_counter()
         arr = np.asarray(pose_data, dtype=np.float32)
         if arr.ndim == 2:
@@ -152,12 +155,14 @@ class CohortInferenceService:
         latency = round((time.perf_counter() - t0) * 1000.0, 2)
         top_ladder = []
         for p, cid in zip(scores.cpu().tolist(), indices.cpu().tolist()):
-            top_ladder.append({
-                "class_id": int(cid),
-                "gloss": self.id_to_class[int(cid)].upper(),
-                "confidence": round(float(p), 4),
-                "score": round(float(p), 4),
-            })
+            top_ladder.append(
+                {
+                    "class_id": int(cid),
+                    "gloss": self.id_to_class[int(cid)].upper(),
+                    "confidence": round(float(p), 4),
+                    "score": round(float(p), 4),
+                }
+            )
 
         pred_id = top_ladder[0]["class_id"]
         pred_gloss = top_ladder[0]["gloss"]

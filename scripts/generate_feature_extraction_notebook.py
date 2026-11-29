@@ -15,7 +15,7 @@ def create_code_cell(source_code: str) -> dict:
         "execution_count": None,
         "metadata": {},
         "outputs": [],
-        "source": [line + "\n" for line in source_code.strip().split("\n")]
+        "source": [line + "\n" for line in source_code.strip().split("\n")],
     }
 
 
@@ -23,7 +23,7 @@ def create_markdown_cell(source_md: str) -> dict:
     return {
         "cell_type": "markdown",
         "metadata": {},
-        "source": [line + "\n" for line in source_md.strip().split("\n")]
+        "source": [line + "\n" for line in source_md.strip().split("\n")],
     }
 
 
@@ -489,19 +489,13 @@ print("=" * 80)
         "metadata": {
             "colab": {
                 "name": "02b_wlasl100_expanded_feature_extraction.ipynb",
-                "provenance": []
+                "provenance": [],
             },
-            "kernelspec": {
-                "display_name": "Python 3",
-                "name": "python3"
-            },
-            "language_info": {
-                "name": "python",
-                "version": "3.10"
-            }
+            "kernelspec": {"display_name": "Python 3", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.10"},
         },
         "nbformat": 4,
-        "nbformat_minor": 0
+        "nbformat_minor": 0,
     }
 
     out_file = Path("notebooks/02b_wlasl100_expanded_feature_extraction.ipynb")
@@ -513,4 +507,3 @@ print("=" * 80)
 
 if __name__ == "__main__":
     build_notebook()
-

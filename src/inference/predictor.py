@@ -134,7 +134,9 @@ class ASLInferenceService:
                 backbone = None
             else:
                 mode = str(
-                    model_cfg.get("mode", "pose_language" if is_multimodal else "pose_only")
+                    model_cfg.get(
+                        "mode", "pose_language" if is_multimodal else "pose_only"
+                    )
                 )
                 backbone_type = str(model_cfg.get("backbone", "transformer"))
                 use_cos = bool(
@@ -145,7 +147,9 @@ class ASLInferenceService:
                     num_classes=num_classes,
                     pose_dim=int(model_cfg.get("pose_dim", 349)),
                     visual_dim=int(model_cfg.get("visual_dim", 2048)),
-                    text_dim=int(vocab_tensor.size(1)) if vocab_tensor is not None else 384,
+                    text_dim=(
+                        int(vocab_tensor.size(1)) if vocab_tensor is not None else 384
+                    ),
                     hidden_dim=int(model_cfg.get("hidden_dim", 192)),
                     embed_dim=int(model_cfg.get("embed_dim", 192)),
                     dropout=float(model_cfg.get("dropout", 0.35)),
@@ -571,7 +575,12 @@ class ASLEnsembleService:
                 f"No valid checkpoints could be loaded from bundle: {b_dir}"
             )
 
-        return cls(services=services, weights=weights, id_to_class=id_to_class, model_type=winning_name)
+        return cls(
+            services=services,
+            weights=weights,
+            id_to_class=id_to_class,
+            model_type=winning_name,
+        )
 
     @torch.inference_mode()
     def predict_tensor(

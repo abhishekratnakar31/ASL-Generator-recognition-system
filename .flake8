@@ -1,0 +1,4 @@
+[flake8]
+per-file-ignores =
+    scripts/generate_*.py: E501,W293
+
