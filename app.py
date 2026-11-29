@@ -1,33 +1,68 @@
-"""Hugging Face Spaces (Gradio SDK) entrypoint wrapping SignPulse FastAPI + Web UI."""
+"""Hugging Face Spaces (Gradio + ZeroGPU) entrypoint for SignPulse ASL Recognition."""
 
-import os
+from typing import Any
 
 import gradio as gr
-import uvicorn
 
-from backend.app.main import app as fastapi_app
+try:
+    import spaces
+except ImportError:
 
-# Remove FastAPI's root "/" route so Gradio owns "/" for HF Spaces health checks,
-# while "/app", "/health", "/docs", "/frontend/*", and "/api/v1/*" remain active.
-fastapi_app.router.routes = [
-    r for r in fastapi_app.router.routes if getattr(r, "path", None) != "/"
-]
+    class _DummySpaces:
+        @staticmethod
+        def GPU(fn: Any = None, **kwargs: Any) -> Any:
+            return fn if fn is not None else (lambda f: f)
 
-with gr.Blocks(title="SignPulse • ASL Recognition & Generation") as demo:
-    gr.HTML(
-        """
-        <div style="width:100%; height:94vh; margin:0; padding:0; overflow:hidden;">
-            <iframe
-                src="/app"
-                allow="camera; microphone; autoplay; clipboard-write"
-                style="width:100%; height:100%; border:none; border-radius:8px;"
-            ></iframe>
-        </div>
-        """
+    spaces = _DummySpaces()
+
+from backend.app.services.inference import get_inference_service
+
+
+@spaces.GPU
+def predict_asl_video(video_path: str | None) -> tuple[dict[str, float], str]:
+    """Run whole-dataset 100-sign ASL recognition on an uploaded or recorded video."""
+    if not video_path:
+        return {}, "Please upload or record a sign video first."
+
+    service = get_inference_service()
+    result = service.predict_video(video_path, top_k=5)
+
+    top_k = result.get("top_k", [])
+    confidences = {
+        f"{item['gloss'].upper()} (#{item['class_id']})": float(item["confidence"])
+        for item in top_k
+    }
+    summary = (
+        f"Predicted Sign: {result['predicted_gloss'].upper()} "
+        f"({result['confidence'] * 100:.1f}%) | "
+        f"Model: {result.get('model_type', 'boosted_pose_transformer_expanded')} | "
+        f"Latency: {result.get('latency_ms', 0.0):.1f} ms"
+    )
+    return confidences, summary
+
+
+with gr.Blocks(title="SignPulse • ASL Recognition (100 Signs)") as demo:
+    gr.Markdown("""
+        # 🤟 SignPulse — ASL Recognition (WLASL-100 Whole Dataset)
+        **Model:** `boosted_pose_transformer_expanded` • **53-Joint Whole-Body Kinematics (349-D)** • **100 ASL Signs**
+        Upload a sign video (e.g. `624.mp4` for `ACCIDENT`) or record via webcam to run whole-dataset recognition.
+        """)
+    with gr.Row():
+        with gr.Column():
+            video_input = gr.Video(
+                label="Sign Video (Upload or Webcam)",
+                sources=["upload", "webcam"],
+            )
+            run_btn = gr.Button("Run ASL Recognition", variant="primary")
+        with gr.Column():
+            label_output = gr.Label(num_top_classes=5, label="Top-5 Predicted Glosses")
+            telemetry_output = gr.Textbox(label="Telemetry", interactive=False)
+
+    run_btn.click(
+        fn=predict_asl_video,
+        inputs=[video_input],
+        outputs=[label_output, telemetry_output],
     )
 
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
-
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "7860"))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    demo.launch()
