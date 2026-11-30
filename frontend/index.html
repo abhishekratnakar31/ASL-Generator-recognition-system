@@ -283,31 +283,10 @@
             </div>
           </div>
 
-          <!-- Studio Split Layout: Controls on Left, Monitor in Center/Right -->
+          <!-- Studio Split Layout: Camera & Reference Side-by-Side, Controls at Bottom -->
           <div class="studio-split-layout">
 
-            <!-- Left Side: Dedicated Controls Column -->
-            <aside class="studio-controls-col">
-              <div class="studio-controls-card">
-                <span class="controls-col-label">CAMERA CONTROLS</span>
-                <div class="tactile-controls-deck">
-                  <button id="startCameraBtn" class="streamline-btn-pill btn-studio-ctrl">
-                    <span>Start Camera</span>
-                  </button>
-                  <button id="captureBtn" class="streamline-btn-pill btn-primary btn-studio-ctrl" disabled>
-                    <span>Record Sign (3s)</span>
-                  </button>
-                  <button id="toggleSkeletonBtn" class="streamline-btn-outline btn-studio-ctrl" title="Toggle Pose Skeleton Overlay">
-                    <span>Landmarks: ON</span>
-                  </button>
-                  <button id="mirrorCameraBtn" class="streamline-btn-outline btn-studio-ctrl" title="Mirror Camera Feed">
-                    <span>Flip View</span>
-                  </button>
-                </div>
-              </div>
-            </aside>
-
-            <!-- Center / Right Side: Big Master Field Monitor -->
+            <!-- Left Side: Big Master Field Monitor -->
             <div class="studio-monitor-col">
               <div class="field-monitor-housing">
                 <div class="monitor-frame-top">
@@ -388,6 +367,27 @@
                 </div>
               </div>
             </aside>
+
+            <!-- Bottom Bar: Camera Controls Below Camera & Upload Panels -->
+            <div class="studio-controls-col">
+              <div class="studio-controls-card">
+                <span class="controls-col-label">CAMERA CONTROLS</span>
+                <div class="tactile-controls-deck">
+                  <button id="startCameraBtn" class="streamline-btn-pill btn-studio-ctrl">
+                    <span>Start Camera</span>
+                  </button>
+                  <button id="captureBtn" class="streamline-btn-pill btn-primary btn-studio-ctrl" disabled>
+                    <span>Record Sign (3s)</span>
+                  </button>
+                  <button id="toggleSkeletonBtn" class="streamline-btn-outline btn-studio-ctrl" title="Toggle Pose Skeleton Overlay">
+                    <span>Landmarks: ON</span>
+                  </button>
+                  <button id="mirrorCameraBtn" class="streamline-btn-outline btn-studio-ctrl" title="Mirror Camera Feed">
+                    <span>Flip View</span>
+                  </button>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>
