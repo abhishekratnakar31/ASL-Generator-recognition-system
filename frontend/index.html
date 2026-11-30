@@ -52,786 +52,187 @@
       <section id="tab-overview" class="tab-panel active streamline-landing-tab">
         <a id="overview" class="route-anchor"></a>
 
-        <!-- 1. Streamline Hero Block with Architectural Hairline Grid (Image 1) -->
-        <div class="streamline-hero-block">
-          
-          <!-- Top Row: Giant Display Headline -->
-          <div class="streamline-grid-row streamline-hero-title-row">
-            <div class="streamline-title-cell">
-              <h1 class="streamline-hero-display-title">
-                All the signs<br>
-                <span class="streamline-title-green">you'll ever need</span>
+        <!-- 1. Editorial Hero Section (Background Video + Bold Left Display + Short Right Copy) -->
+        <div class="hero-editorial">
+          <video class="hero-editorial-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="/frontend/assets/videos/bg_video.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-editorial-bg-overlay" aria-hidden="true"></div>
+
+          <div class="hero-editorial-grid">
+            <!-- Left: Massive Stacked Display Headline -->
+            <div class="hero-editorial-left">
+              <h1 class="hero-editorial-headline">
+                <span>SIGNS</span>
+                <span>MADE</span>
+                <span>CLEAR</span>
+                <span class="hero-headline-accent">LIVE.</span>
               </h1>
             </div>
-          </div>
 
-          <!-- Middle Split Grid Cell: Interactive Signs Matrix & Value Prop (Image 1) -->
-          <div class="streamline-grid-row streamline-hero-content-row">
-            
-            <!-- Left Column: Interactive ASL Sign Matrix & Live Kinematic Preview -->
-            <div class="streamline-cell-left">
-              <div class="streamline-matrix-header">
-                <span class="streamline-subtag">INTERACTIVE KINEMATIC MATRIX</span>
-                <div class="matrix-view-toggle">
-                  <button class="matrix-pill active" id="toggleGridViewBtn">Grid Matrix</button>
-                  <button class="matrix-pill" id="toggleCanvasViewBtn">53-Pt Skeleton</button>
-                </div>
-              </div>
-
-              <!-- 20-Icon ASL Gesture Matrix matching Streamline Image 1 -->
-              <div id="streamlineSignsGrid" class="streamline-signs-matrix">
-                <div class="sign-matrix-item active" data-gesture="wave">
-                  <span class="sign-icon-circle" style="background: rgba(34, 197, 94, 0.12); color: #16a34a;">👋</span>
-                  <span class="sign-item-name">wave</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="language">
-                  <span class="sign-icon-circle" style="background: rgba(156, 39, 176, 0.12); color: #9c27b0;">🤟</span>
-                  <span class="sign-item-name">language</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="appointment">
-                  <span class="sign-icon-circle" style="background: rgba(255, 179, 0, 0.12); color: #d97706;">📅</span>
-                  <span class="sign-item-name">appointment</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="book">
-                  <span class="sign-icon-circle" style="background: rgba(59, 130, 246, 0.12); color: #2563eb;">📖</span>
-                  <span class="sign-item-name">book</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="change">
-                  <span class="sign-icon-circle" style="background: rgba(16, 185, 129, 0.12); color: #059669;">🔄</span>
-                  <span class="sign-item-name">change</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="dark">
-                  <span class="sign-icon-circle" style="background: rgba(107, 114, 128, 0.15); color: #374151;">🌙</span>
-                  <span class="sign-item-name">dark</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="graduate">
-                  <span class="sign-icon-circle" style="background: rgba(139, 92, 246, 0.12); color: #7c3aed;">🎓</span>
-                  <span class="sign-item-name">graduate</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="speech">
-                  <span class="sign-icon-circle" style="background: rgba(236, 72, 153, 0.12); color: #db2777;">💬</span>
-                  <span class="sign-item-name">speech</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="ready">
-                  <span class="sign-icon-circle" style="background: rgba(34, 197, 94, 0.12); color: #16a34a;">⚡</span>
-                  <span class="sign-item-name">ready</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="sandwich">
-                  <span class="sign-icon-circle" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">🥪</span>
-                  <span class="sign-item-name">sandwich</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="son">
-                  <span class="sign-icon-circle" style="background: rgba(59, 130, 246, 0.12); color: #2563eb;">👦</span>
-                  <span class="sign-item-name">son</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="room">
-                  <span class="sign-icon-circle" style="background: rgba(16, 185, 129, 0.12); color: #059669;">🚪</span>
-                  <span class="sign-item-name">room</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="drink">
-                  <span class="sign-icon-circle" style="background: rgba(14, 165, 233, 0.12); color: #0284c7;">🥤</span>
-                  <span class="sign-item-name">drink</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="computer">
-                  <span class="sign-icon-circle" style="background: rgba(99, 102, 241, 0.12); color: #4f46e5;">💻</span>
-                  <span class="sign-item-name">computer</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="vectors">
-                  <span class="sign-icon-circle" style="background: rgba(34, 197, 94, 0.12); color: #16a34a;">↗️</span>
-                  <span class="sign-item-name">vectors</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="help">
-                  <span class="sign-icon-circle" style="background: rgba(239, 68, 68, 0.12); color: #dc2626;">🆘</span>
-                  <span class="sign-item-name">help</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="yes">
-                  <span class="sign-icon-circle" style="background: rgba(34, 197, 94, 0.12); color: #16a34a;">👍</span>
-                  <span class="sign-item-name">yes</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="no">
-                  <span class="sign-icon-circle" style="background: rgba(239, 68, 68, 0.12); color: #dc2626;">👎</span>
-                  <span class="sign-item-name">no</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="hello">
-                  <span class="sign-icon-circle" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">🙋</span>
-                  <span class="sign-item-name">hello</span>
-                </div>
-                <div class="sign-matrix-item" data-gesture="thanks">
-                  <span class="sign-icon-circle" style="background: rgba(16, 185, 129, 0.12); color: #059669;">🙏</span>
-                  <span class="sign-item-name">thanks</span>
-                </div>
-              </div>
-
-              <!-- Live Kinematic Canvas Sandbox -->
-              <div id="streamlineCanvasWrap" class="streamline-canvas-card">
-                <div class="canvas-header-bar">
-                  <span class="canvas-title">Kinematic Sandbox • Real-Time 53-Pt Coordinates</span>
-                  <div class="gesture-chip-rack">
-                    <button class="gesture-chip active" data-gesture="wave">Wave</button>
-                    <button class="gesture-chip" data-gesture="language">"language"</button>
-                    <button class="gesture-chip" data-gesture="appointment">"appointment"</button>
-                    <button class="gesture-chip" data-gesture="book">"book"</button>
-                    <button class="gesture-chip" data-gesture="vectors">Vectors</button>
-                  </div>
-                </div>
-                <div class="canvas-inner-well">
-                  <canvas id="heroPreviewCanvas" width="760" height="420"></canvas>
-                </div>
-                <div class="canvas-footer-bar">
-                  <div class="telemetry-item">
-                    <span class="tel-label">Engine:</span>
-                    <span class="tel-val text-green" id="heroTelemetryEngine">RTMPose-m + BiLSTM</span>
-                  </div>
-                  <div class="telemetry-item">
-                    <span class="tel-label">Normalization:</span>
-                    <span class="tel-val">Shoulder-Span Scale</span>
-                  </div>
-                  <div class="telemetry-item">
-                    <span class="tel-label">Inference:</span>
-                    <span class="tel-val text-green" id="heroTelemetryLatency">24.2 ms</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Streamline Value Proposition & Call to Action (Image 1) -->
-            <div class="streamline-cell-right">
-              <div class="streamline-cta-content">
-                <p class="streamline-hero-body-lead">
-                  <strong>Stop struggling with slow, bulky sign language models —</strong>
-                  Access SignPulse MK-53 and unlock 53 whole-body keypoints, 0% signer leakage, and instant real-time BiLSTM inference.
-                </p>
-
-                <div class="streamline-action-group">
-                  <button class="streamline-btn-pill" data-route="camera" id="heroOpenStudioBtn">
-                    <svg class="pill-bolt" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                    <span>Launch Live Studio</span>
-                  </button>
-                  <a href="#upload" class="streamline-text-link" data-route="upload" id="heroOpenUploadBtn">
-                    Or Start with Video Upload
-                  </a>
-                </div>
-
-                <!-- Playful Hand-Drawn Annotation Arrow (Image 1) -->
-                <div class="streamline-doodle-box">
-                  <span class="streamline-doodle-text">Discover why researchers choose SignPulse</span>
-                  <svg class="streamline-doodle-arrow" width="34" height="38" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 4C18 6 22 14 16 23"></path>
-                    <polyline points="10 20 16 26 22 20"></polyline>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Row: 3 Metrics / Audit Quotes with Vertical Hairline Dividers (Image 1) -->
-          <div class="streamline-grid-row streamline-testimonials-row">
-            <div class="streamline-quote-cell">
-              <p class="quote-text">
-                "0.00% Signer Leakage: Strict disjoint signer validation ensures the model never overfits to a specific signer, clothing, or room background."
+            <!-- Right: Short Description + Primary CTA + Secondary Link -->
+            <div class="hero-editorial-right">
+              <p class="hero-editorial-copy">
+                Built for Deaf &amp; Hard-of-Hearing communication, learners, and families. Open your webcam for instant sign captions, or practice side-by-side with any sign video.
               </p>
-              <span class="quote-author">WLASL-100 Generalization Audit</span>
-            </div>
 
-            <div class="streamline-quote-cell">
-              <p class="quote-text">
-                "53 Whole-Body Keypoints: 11 upper body anchors and 42 dual-hand landmarks isolate pure kinematic trajectories completely independent of appearance."
-              </p>
-              <span class="quote-author">RTMPose & MediaPipe Kinematics</span>
-            </div>
-
-            <div class="streamline-quote-cell">
-              <p class="quote-text">
-                "Sub-28ms Latency: Real-time BiLSTM temporal sequence classifier running seamlessly at 30+ FPS on standard CPU hardware without GPU requirement."
-              </p>
-              <span class="quote-author">Edge-Optimized PyTorch Model</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 2. Streamline Section 2: Deep Dark Section & Construction Principles (Image 2) -->
-        <div class="streamline-dark-section">
-          <div class="dark-section-inner">
-            
-            <!-- Numbered Section Title Plate (Image 2) -->
-            <div class="dark-section-header">
-              <span class="dark-section-num">— 01</span>
-              <h2 class="dark-section-title">
-                <span class="title-green">Kinematics so pure,</span><br>
-                <span class="title-white">they'll never miss a sign.</span>
-              </h2>
-            </div>
-
-            <!-- Two-Column Grid: Generalization Body + Construction Principles Card (Image 2) -->
-            <div class="dark-split-grid">
-              
-              <!-- Left Column: Unparalleled Generalization -->
-              <div class="dark-col-text">
-                <h3 class="dark-feature-headline">Unparalleled Generalization</h3>
-                <p class="dark-feature-body">
-                  Our research team trained and audited SignPulse on the WLASL-100 benchmark under strict signer separation.
-                  By extracting 53 coordinate landmarks per frame and applying shoulder-span spatial normalization, appearance noise (clothing, room background, skin tone) is reduced to absolute zero.
-                </p>
-                <p class="dark-feature-body">
-                  While raw video 3D-CNNs memorize pixels and drop 40% accuracy on unseen test signers, SignPulse maintains <strong>100% spatial invariance</strong> whether the signer is 1 meter or 4 meters away from the camera.
-                </p>
-
-                <div class="dark-stat-row">
-                  <div class="dark-stat-box">
-                    <span class="stat-number">0.00%</span>
-                    <span class="stat-label">Signer Leakage</span>
-                  </div>
-                  <div class="dark-stat-box">
-                    <span class="stat-number">&lt; 28ms</span>
-                    <span class="stat-label">Inference Latency</span>
-                  </div>
-                </div>
+              <div class="hero-editorial-actions">
+                <button class="hero-cta-pill" data-route="camera" id="heroOpenStudioBtn">
+                  <span class="hero-cta-circle" aria-hidden="true">→</span>
+                  <span>OPEN LIVE CAMERA</span>
+                </button>
+                <button class="hero-cta-link" data-route="upload" id="heroOpenUploadBtn">
+                  <span>OR UPLOAD A SIGN VIDEO →</span>
+                </button>
               </div>
-
-              <!-- Right Column: Construction Principles Card (Image 2) -->
-              <div class="dark-col-card">
-                <div class="construction-principles-card">
-                  
-                  <!-- Technical Schematic with Callout Pointer Lines -->
-                  <div class="schematic-container">
-                    
-                    <!-- Callout 1 (Top) -->
-                    <div class="schematic-callout callout-top">
-                      <span class="callout-line"></span>
-                      <span class="callout-text">Neck & shoulder midpoint spatial centering</span>
-                    </div>
-
-                    <!-- Callout 2 (Left) -->
-                    <div class="schematic-callout callout-left">
-                      <span class="callout-line"></span>
-                      <span class="callout-text">Inter-shoulder scale invariance: s = ||p_l - p_r||</span>
-                    </div>
-
-                    <!-- Central Pose Graphic -->
-                    <div class="schematic-graphic">
-                      <svg viewBox="0 0 340 220" class="schematic-svg">
-                        <!-- Shoulder & Neck Spine -->
-                        <line x1="120" y1="60" x2="220" y2="60" stroke="#00e5ff" stroke-width="3" stroke-dasharray="4"/>
-                        <circle cx="120" cy="60" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
-                        <circle cx="220" cy="60" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
-                        <circle cx="170" cy="60" r="4" fill="#00e5ff"/>
-                        <line x1="170" y1="30" x2="170" y2="60" stroke="#00e5ff" stroke-width="2"/>
-                        <circle cx="170" cy="30" r="7" fill="#00e5ff" stroke="#fff" stroke-width="2"/>
-
-                        <!-- Left Arm -->
-                        <line x1="120" y1="60" x2="90" y2="110" stroke="#38bdf8" stroke-width="3"/>
-                        <circle cx="90" cy="110" r="5" fill="#38bdf8"/>
-                        <line x1="90" y1="110" x2="70" y2="160" stroke="#38bdf8" stroke-width="3"/>
-                        <circle cx="70" cy="160" r="6" fill="#ff2d55" stroke="#fff" stroke-width="2"/>
-
-                        <!-- Right Arm -->
-                        <line x1="220" y1="60" x2="250" y2="110" stroke="#38bdf8" stroke-width="3"/>
-                        <circle cx="250" cy="110" r="5" fill="#38bdf8"/>
-                        <line x1="250" y1="110" x2="270" y2="160" stroke="#38bdf8" stroke-width="3"/>
-                        <circle cx="270" cy="160" r="6" fill="#ff2d55" stroke="#fff" stroke-width="2"/>
-
-                        <!-- Left Hand Fingers -->
-                        <path d="M70 160 L50 140" stroke="#ffe0b2" stroke-width="3"/>
-                        <path d="M70 160 L60 120" stroke="#9c27b0" stroke-width="3"/>
-                        <path d="M70 160 L75 115" stroke="#ffb300" stroke-width="3"/>
-                        <path d="M70 160 L85 120" stroke="#00e676" stroke-width="3"/>
-                        <path d="M70 160 L95 130" stroke="#2979ff" stroke-width="3"/>
-
-                        <!-- Right Hand Fingers -->
-                        <path d="M270 160 L290 140" stroke="#ffe0b2" stroke-width="3"/>
-                        <path d="M270 160 L280 120" stroke="#9c27b0" stroke-width="3"/>
-                        <path d="M270 160 L265 115" stroke="#ffb300" stroke-width="3"/>
-                        <path d="M270 160 L255 120" stroke="#00e676" stroke-width="3"/>
-                        <path d="M270 160 L245 130" stroke="#2979ff" stroke-width="3"/>
-
-                        <!-- Dynamic Velocity Markers -->
-                        <path d="M60 120 L55 98" stroke="#00ff66" stroke-width="2.5"/>
-                        <polygon points="55,95 51,103 59,103" fill="#00ff66"/>
-                        <path d="M75 115 L75 92" stroke="#00ff66" stroke-width="2.5"/>
-                        <polygon points="75,89 71,97 79,97" fill="#00ff66"/>
-
-                        <path d="M280 120 L285 98" stroke="#00ff66" stroke-width="2.5"/>
-                        <polygon points="285,95 281,103 289,103" fill="#00ff66"/>
-                        <path d="M265 115 L265 92" stroke="#00ff66" stroke-width="2.5"/>
-                        <polygon points="265,89 261,97 269,97" fill="#00ff66"/>
-                      </svg>
-                    </div>
-
-                    <!-- Callout 3 (Right) -->
-                    <div class="schematic-callout callout-right">
-                      <span class="callout-line"></span>
-                      <span class="callout-text">5 color-coded finger trajectories</span>
-                    </div>
-
-                    <!-- Callout 4 (Bottom) -->
-                    <div class="schematic-callout callout-bottom">
-                      <span class="callout-line"></span>
-                      <span class="callout-text">First-order velocity vectors (Δx, Δy) across 32 frames</span>
-                    </div>
-
-                  </div>
-
-                  <!-- Card Bottom Spec Stamp -->
-                  <div class="schematic-footer">
-                    <span class="schematic-caption-label">CONSTRUCTION PRINCIPLES • 53-KEYPOINT POSE ENGINE</span>
-                    <span class="schematic-badge">WLASL-100 DISJOINT</span>
-                  </div>
-
-                </div>
-              </div>
-
             </div>
-
           </div>
         </div>
 
-        <!-- 3. Streamline Section 3: 10 Perfect F1 Signs (Image 3) -->
+        <!-- 2. Streamline Section 2: Everyday Signs You Can Try -->
         <div id="achievements" class="streamline-section streamline-perfect-signs-section">
           <div class="section-container">
             <div class="streamline-section-header">
-              <span class="streamline-section-num">— 02</span>
+              <span class="streamline-section-num">— 01</span>
               <h2 class="streamline-section-title">
-                <span class="title-green">10 Perfect F1 Signs,</span>
-                <span class="title-dark">100% precision & recall.</span>
+                <span class="title-green">Everyday Signs,</span>
+                <span class="title-dark">ready to translate &amp; practice.</span>
               </h2>
             </div>
 
-            <!-- Vertical Green Quote Accent Bar (Image 3) -->
+            <!-- Vertical Green Quote Accent Bar -->
             <div class="streamline-quote-callout">
               <div class="green-quote-bar"></div>
               <div class="quote-callout-body">
                 <p class="quote-callout-text">
-                  "The kinematic engine achieves a flawless 1.00 F1 score on 10 critical WLASL vocabulary signs:
-                  <strong>appointment, change, dark, graduate, speech, ready, sandwich, son, language, and room</strong>.
-                  Fine-grained finger differencing resolves subtle minimal-pair ambiguities that visual 3D-CNNs mistake."
+                  "From daily conversations and family words to school and emergencies — try popular signs like
+                  <strong>appointment, change, dark, graduate, speech, ready, sandwich, son, language, and room</strong>
+                  directly in front of your camera."
                 </p>
-                <span class="quote-callout-sub">Disjoint Evaluation Benchmark • Test Split F1 Score = 1.000</span>
-              </div>
-            </div>
-
-            <!-- Bento Grid of 10 Perfect F1 Signs -->
-            <div class="perfect-signs-grid">
-              <div class="perfect-sign-card" data-gesture="appointment">
-                <div class="card-top">
-                  <span class="sign-gloss">appointment</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #03 • Dual-Hand Tap</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="change">
-                <div class="card-top">
-                  <span class="sign-gloss">change</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #18 • Wrist Rotation</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="dark">
-                <div class="card-top">
-                  <span class="sign-gloss">dark</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #24 • Crossing Palms</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="graduate">
-                <div class="card-top">
-                  <span class="sign-gloss">graduate</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #39 • Hand Sweep</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="speech">
-                <div class="card-top">
-                  <span class="sign-gloss">speech</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #84 • Chin Motion</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="ready">
-                <div class="card-top">
-                  <span class="sign-gloss">ready</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #72 • Dual Sweep</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="sandwich">
-                <div class="card-top">
-                  <span class="sign-gloss">sandwich</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #76 • Clasp Shape</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="son">
-                <div class="card-top">
-                  <span class="sign-gloss">son</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #82 • Forehead Salute</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="language">
-                <div class="card-top">
-                  <span class="sign-gloss">language</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #50 • 'L' Hand Waves</span>
-              </div>
-              <div class="perfect-sign-card" data-gesture="room">
-                <div class="card-top">
-                  <span class="sign-gloss">room</span>
-                  <span class="sign-f1-badge">1.00 F1</span>
-                </div>
-                <span class="sign-meta">Class #75 • Box Boundaries</span>
+                <span class="quote-callout-sub">100 Common Everyday Signs Included • Works With Any Signer</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- ============================================================== -->
-        <!-- BENCHMARK TABLE & EMPIRICAL RESULTS (LOCKED UNSEEN SIGNERS)    -->
+        <!-- 3 SIMPLE WAYS TO USE SIGNPULSE (USER-FRIENDLY GUIDE)           -->
         <!-- ============================================================== -->
         <div id="benchmark" class="streamline-section streamline-benchmark-section">
           <div class="section-container">
             <div class="streamline-section-header">
-              <span class="streamline-section-num">— BENCHMARK MATRIX</span>
+              <span class="streamline-section-num">— HOW TO USE IT</span>
               <h2 class="streamline-section-title">
-                <span class="title-green">Empirical Benchmarks,</span>
-                <span class="title-dark">locked 20 unseen signers.</span>
+                <span class="title-green">Three simple ways</span>
+                <span class="title-dark">to communicate &amp; learn.</span>
               </h2>
               <p class="streamline-section-lead">
-                Every model evaluated on the official locked test split of 230 video clips across 20 unseen human signers with 0% data leakage. Direct comparison across pixel baselines, 53-point kinematic representations, multimodal semantic grounding, and multi-inductive ensembling.
+                Whether you want to translate signs live, practice alongside a video, or check a recorded clip, SignPulse is ready in one click.
               </p>
             </div>
 
-            <!-- Top Metric Snapshot Row -->
-            <div class="benchmark-summary-cards">
-              <div class="bench-summary-card">
-                <span class="bench-stat-label">TOP-1 ACCURACY GAIN</span>
-                <div class="bench-stat-val text-green">~50×</div>
-                <p class="bench-stat-sub">From 0.87% random floor to 43.04% on unseen human signers</p>
+            <div class="how-it-works-rows">
+              <!-- Row 01: Image Left, Content Right -->
+              <div class="how-row">
+                <div class="how-row-media">
+                  <img
+                    src="/frontend/assets/images/studio_live.png"
+                    alt="SignPulse Live Camera Translation"
+                    class="how-row-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="how-it-works-placeholder" style="display: none;">
+                    <span class="how-it-works-placeholder-tag">SCREENSHOT 01</span>
+                    <p>Save to <code>frontend/assets/images/studio_live.png</code> or upload in chat.</p>
+                  </div>
+                </div>
+                <div class="how-row-content">
+                  <div class="insight-num">01</div>
+                  <h3>Live Camera Translation</h3>
+                  <p>Open the <strong>Model</strong> tab, click <strong>Start Camera</strong>, and perform a sign during the 3-second window. SignPulse shows the top matching English words instantly on screen.</p>
+                </div>
               </div>
-              <div class="bench-summary-card">
-                <span class="bench-stat-label">TOP-5 ACCURACY</span>
-                <div class="bench-stat-val text-green">76.52%</div>
-                <p class="bench-stat-sub">Over 3 out of 4 test signs correctly identified in top 5 candidates</p>
+
+              <!-- Row 02: Content Left, Image Right -->
+              <div class="how-row how-row-reverse">
+                <div class="how-row-media">
+                  <img
+                    src="/frontend/assets/images/studio_practice.png"
+                    alt="SignPulse Side-by-Side Practice"
+                    class="how-row-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="how-it-works-placeholder" style="display: none;">
+                    <span class="how-it-works-placeholder-tag">SCREENSHOT 02</span>
+                    <p>Save to <code>frontend/assets/images/studio_practice.png</code> or upload in chat.</p>
+                  </div>
+                </div>
+                <div class="how-row-content">
+                  <div class="insight-num">02</div>
+                  <h3>Learn &amp; Practice Side-by-Side</h3>
+                  <p>Inside the <strong>Model</strong> tab, upload any sign video on the right side (<strong>Learn Sign</strong>) to watch it on loop while practicing live in front of your camera on the left.</p>
+                </div>
               </div>
-              <div class="bench-summary-card">
-                <span class="bench-stat-label">TOP-10 COVERAGE</span>
-                <div class="bench-stat-val text-green">83.91%</div>
-                <p class="bench-stat-sub">84/100 test gestures ranked in top 10 search space</p>
-              </div>
-              <div class="bench-summary-card">
-                <span class="bench-stat-label">INFERENCE LATENCY</span>
-                <div class="bench-stat-val text-green">&lt; 32 ms</div>
-                <p class="bench-stat-sub">Real-time 30+ FPS ingestion with sub-35ms frame turnaround</p>
-              </div>
-            </div>
 
-            <!-- Detailed Architectural Benchmark Table -->
-            <div class="benchmark-table-wrapper">
-              <table class="benchmark-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="th-model">Model Architecture</th>
-                    <th scope="col" class="th-modality">Modality</th>
-                    <th scope="col" class="th-num">Top-1</th>
-                    <th scope="col" class="th-num">Top-5</th>
-                    <th scope="col" class="th-num">Top-10</th>
-                    <th scope="col" class="th-num">Macro-F1</th>
-                    <th scope="col" class="th-num">Latency</th>
-                    <th scope="col" class="th-retrieval">V2T Retrieval</th>
-                    <th scope="col" class="th-vocab">Active Vocab</th>
-                    <th scope="col" class="th-verdict">Generalization Diagnostic</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="row-baseline">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-neutral">Floor</span>
-                        <strong>Uniform Random Chance</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">Theoretical Floor</span></td>
-                    <td class="td-num font-mono">0.87%</td>
-                    <td class="td-num font-mono">5.65%</td>
-                    <td class="td-num font-mono">12.17%</td>
-                    <td class="td-num font-mono">0.0073</td>
-                    <td class="td-num font-mono">&lt; 0.1 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono">94 / 100</td>
-                    <td class="td-verdict text-muted">Unbiased random uniform draw floor</td>
-                  </tr>
-
-                  <tr class="row-baseline">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-neutral">Floor</span>
-                        <strong>Majority Class Classifier</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">Class Distribution</span></td>
-                    <td class="td-num font-mono">0.87%</td>
-                    <td class="td-num font-mono">5.22%</td>
-                    <td class="td-num font-mono">12.17%</td>
-                    <td class="td-num font-mono">0.0002</td>
-                    <td class="td-num font-mono">&lt; 0.1 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono">1 / 100</td>
-                    <td class="td-verdict text-error">Severe single-class collapse</td>
-                  </tr>
-
-                  <tr class="row-visual">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-pixel">Visual Pixels</span>
-                        <strong>ResNet50 + Transformer</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">32 × 224×224 RGB</span></td>
-                    <td class="td-num font-mono">11.93%</td>
-                    <td class="td-num font-mono">22.94%</td>
-                    <td class="td-num font-mono">31.30%</td>
-                    <td class="td-num font-mono">0.0973</td>
-                    <td class="td-num font-mono text-warning">142.0 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono">66 / 100</td>
-                    <td class="td-verdict text-error">Plateaued on background / shirt shortcuts</td>
-                  </tr>
-
-                  <tr class="row-visual">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-pixel">Visual Pixels</span>
-                        <strong>ResNet50 + MiniLM-L6-v2</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">RGB Pixels + MiniLM</span></td>
-                    <td class="td-num font-mono">11.01%</td>
-                    <td class="td-num font-mono">25.69%</td>
-                    <td class="td-num font-mono">33.91%</td>
-                    <td class="td-num font-mono">0.0745</td>
-                    <td class="td-num font-mono text-warning">148.5 ms</td>
-                    <td class="td-retrieval font-mono">R@5: 25.69% (0.199 MRR)</td>
-                    <td class="td-vocab font-mono">61 / 100</td>
-                    <td class="td-verdict text-error">Visual noise degraded cross-modal alignment</td>
-                  </tr>
-
-                  <tr class="row-kinematic">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-kine">Kinematics</span>
-                        <strong>Pose BiLSTM Baseline</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">53 Keypoints (349-D)</span></td>
-                    <td class="td-num font-mono">39.45%</td>
-                    <td class="td-num font-mono">66.97%</td>
-                    <td class="td-num font-mono">74.31%</td>
-                    <td class="td-num font-mono">0.3812</td>
-                    <td class="td-num font-mono text-green">18.4 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono">84 / 100</td>
-                    <td class="td-verdict text-green">3.3× jump; robust spatial trajectory tracking</td>
-                  </tr>
-
-                  <tr class="row-kinematic highlight-pose">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-kine">Kinematics</span>
-                        <strong>Pose Transformer (Self-Attention)</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">53 Keypoints (349-D)</span></td>
-                    <td class="td-num font-mono bold text-green">43.04%</td>
-                    <td class="td-num font-mono bold">71.30%</td>
-                    <td class="td-num font-mono">77.83%</td>
-                    <td class="td-num font-mono bold text-green">0.4213</td>
-                    <td class="td-num font-mono text-green bold">11.2 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono bold">88 / 100</td>
-                    <td class="td-verdict text-green">Peak single-model Top-1; zero background leakage</td>
-                  </tr>
-
-                  <tr class="row-kinematic">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-kine">Kinematics</span>
-                        <strong>Pose Transformer + Cosine Head</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">53 Keypoints (349-D)</span></td>
-                    <td class="td-num font-mono">42.61%</td>
-                    <td class="td-num font-mono">69.57%</td>
-                    <td class="td-num font-mono">80.87%</td>
-                    <td class="td-num font-mono">0.3979</td>
-                    <td class="td-num font-mono text-green">11.5 ms</td>
-                    <td class="td-retrieval font-mono">—</td>
-                    <td class="td-vocab font-mono">83 / 100</td>
-                    <td class="td-verdict text-green">Hypersphere normalization boosted Top-10 coverage</td>
-                  </tr>
-
-                  <tr class="row-multimodal">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-multi">Multimodal</span>
-                        <strong>Multimodal Pose + MiniLM-L6-v2</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">53 Keypoints + MiniLM</span></td>
-                    <td class="td-num font-mono">37.83%</td>
-                    <td class="td-num font-mono">71.74%</td>
-                    <td class="td-num font-mono">78.70%</td>
-                    <td class="td-num font-mono">0.3574</td>
-                    <td class="td-num font-mono text-green">16.8 ms</td>
-                    <td class="td-retrieval font-mono bold text-green">R@5: 70.43% (0.521 MRR)</td>
-                    <td class="td-vocab font-mono">82 / 100</td>
-                    <td class="td-verdict text-green">Open-vocabulary retrieval & semantic grounding</td>
-                  </tr>
-
-                  <tr class="row-ensemble">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge">Baseline Ensemble</span>
-                        <strong>Multi-Inductive Ensemble (ensemble_equal_three)</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag">BiLSTM + Transformer + Multimodal</span></td>
-                    <td class="td-num font-mono">41.74%</td>
-                    <td class="td-num font-mono">76.52%</td>
-                    <td class="td-num font-mono">83.91%</td>
-                    <td class="td-num font-mono">0.3907</td>
-                    <td class="td-num font-mono text-green">31.8 ms</td>
-                    <td class="td-retrieval font-mono bold text-green">R@5: 70.43%</td>
-                    <td class="td-vocab font-mono">88 / 100</td>
-                    <td class="td-verdict text-slate">Multi-inductive bias baseline champion</td>
-                  </tr>
-
-                  <tr class="row-winner">
-                    <td class="td-model">
-                      <div class="model-name-wrap">
-                        <span class="model-badge badge-winner">PRODUCTION WINNER</span>
-                        <strong>Boosted Pose Transformer (Expanded Dataset)</strong>
-                      </div>
-                    </td>
-                    <td class="td-modality"><span class="modality-tag tag-winner">53 Keypoints (349-D) + Extra Clips</span></td>
-                    <td class="td-num font-mono bold text-green">49.57%</td>
-                    <td class="td-num font-mono bold text-green">79.13%</td>
-                    <td class="td-num font-mono bold text-green">84.78%</td>
-                    <td class="td-num font-mono bold text-green">0.4425</td>
-                    <td class="td-num font-mono text-green bold">21.7 ms</td>
-                    <td class="td-retrieval font-mono bold text-green">R@5: 70.43%</td>
-                    <td class="td-vocab font-mono bold">96 / 100</td>
-                    <td class="td-verdict text-green bold">NEW WINNER (DEPLOYED): +7.83% Top-1 leap; 100% on ACCIDENT; peak generalization across whole dataset</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Benchmark Insights Cards -->
-            <div class="benchmark-insights-grid">
-              <div class="insight-card">
-                <div class="insight-num">01</div>
-                <h4>3.7× Leap Over Pixel Shortcuts</h4>
-                <p>Standard ResNet50 vision models plateaued at ~11.9% Top-1 due to memorizing background wall textures and clothing patterns. Switching to whole-body 53-point kinematics extracted invariant joint vectors, skyrocketing Top-1 to 43.04%.</p>
-              </div>
-              <div class="insight-card">
-                <div class="insight-num">02</div>
-                <h4>83.91% Top-10 Retrieval Space</h4>
-                <p>Ensembling heterogeneous architectures (recurrent sequence dynamics + multi-head self-attention + semantic embedding projections) ensures the correct sign is ranked in the top 10 for nearly 84 out of every 100 test clips.</p>
-              </div>
-              <div class="insight-card">
-                <div class="insight-num">03</div>
-                <h4>Real-Time Edge Throughput</h4>
-                <p>Inference executes in 11.2ms (single transformer) to 31.8ms (full 3-model parallel ensemble) on standard CPUs, maintaining a fluid 30 FPS interactive frame rate directly in consumer browsers.</p>
+              <!-- Row 03: Image Left, Content Right -->
+              <div class="how-row">
+                <div class="how-row-media">
+                  <img
+                    src="/frontend/assets/images/video_deck.png"
+                    alt="SignPulse Video Deck Recognition"
+                    class="how-row-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="how-it-works-placeholder" style="display: none;">
+                    <span class="how-it-works-placeholder-tag">SCREENSHOT 03</span>
+                    <p>Save to <code>frontend/assets/images/video_deck.png</code> or upload in chat.</p>
+                  </div>
+                </div>
+                <div class="how-row-content">
+                  <div class="insight-num">03</div>
+                  <h3>Check Any Recorded Clip</h3>
+                  <p>Already have a short video clip (MP4, WebM, or MOV)? Drop it into the <strong>Video Deck</strong> tab to see which ASL sign is being performed.</p>
+                </div>
               </div>
             </div>
 
           </div>
         </div>
 
-        <!-- 4. Streamline Section 4: 5-Stage Deep Learning Pipeline -->
-        <div id="pipeline" class="streamline-section streamline-pipeline-section">
-          <div class="section-container">
-            <div class="streamline-section-header">
-              <span class="streamline-section-num">— 03</span>
-              <h2 class="streamline-section-title">
-                <span class="title-green">End-to-End Pipeline,</span>
-                <span class="title-dark">from camera to prediction.</span>
-              </h2>
-              <p class="section-desc">Click any modular unit below to inspect tensor dimensions, transforms, and equations.</p>
-            </div>
-
-            <div class="streamline-pipeline-grid">
-              <div class="pipeline-card active" data-step="video">
-                <span class="step-num">01</span>
-                <h4 class="step-name">Video Ingestion</h4>
-                <span class="step-tensor">[32, H, W, 3]</span>
-                <p class="step-desc">Uniformly samples 32 equidistant frames across gesture duration.</p>
-              </div>
-              <div class="pipeline-card" data-step="pose">
-                <span class="step-num">02</span>
-                <h4 class="step-name">53-Pt Extraction</h4>
-                <span class="step-tensor">[32, 53, 3]</span>
-                <p class="step-desc">11 upper body joints + 42 dual-hand landmarks per frame.</p>
-              </div>
-              <div class="pipeline-card" data-step="norm">
-                <span class="step-num">03</span>
-                <h4 class="step-name">Spatial Normalizer</h4>
-                <span class="step-tensor">Scale & Centered</span>
-                <p class="step-desc">Inter-shoulder distance ratio and neck midpoint centering.</p>
-              </div>
-              <div class="pipeline-card" data-step="features">
-                <span class="step-num">04</span>
-                <h4 class="step-name">Motion Differencing</h4>
-                <span class="step-tensor">[32, 349-D]</span>
-                <p class="step-desc">First-order velocity deltas (Δx, Δy) concatenated with coordinates.</p>
-              </div>
-              <div class="pipeline-card" data-step="lstm">
-                <span class="step-num">05</span>
-                <h4 class="step-name">BiLSTM Classifier</h4>
-                <span class="step-tensor">[B, 100 Logits]</span>
-                <p class="step-desc">Bidirectional recurrent sequence modeling with softmax classification.</p>
-              </div>
-            </div>
-
-            <!-- Dynamic Pipeline Readout -->
-            <div id="pipelineDetailBox" class="streamline-pipeline-readout">
-              <h4 id="pipelineStepTitle">Unit 01: Video Capture & Uniform Temporal Sampling</h4>
-              <p id="pipelineStepDesc">Ingests raw video streams from client webcam or uploaded clips. Uniformly samples 32 equidistant frames across the gesture duration, handling variable frame rates and ensuring temporal consistency.</p>
-              <div class="telemetry-tags" id="pipelineStepTags">
-                <span class="telemetry-pill">OpenCV</span>
-                <span class="telemetry-pill">HTML5 Canvas</span>
-                <span class="telemetry-pill">32 Frames</span>
-                <span class="telemetry-pill">25 FPS Target</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Streamline Section 5: Comparison Section -->
+        <!-- 5. Streamline Section 5: Why SignPulse Feels Easier -->
         <div id="comparison" class="streamline-section streamline-comparison-section">
           <div class="section-container">
+            <div class="streamline-section-header">
+              <span class="streamline-section-num">— WHY SIGNPULSE</span>
+              <h2 class="streamline-section-title">
+                <span class="title-green">Built for real life,</span>
+                <span class="title-dark">not a lab.</span>
+              </h2>
+            </div>
+
             <div class="comparison-grid">
               <div class="comparison-card card-legacy">
-                <span class="comp-tag">BASELINE 3D-CNN / RESNET50</span>
-                <h4 class="comp-title">Appearance-Based Model</h4>
+                <div class="comp-card-head">
+                  <span class="comp-tag">TRADITIONAL SIGN TOOLS</span>
+                  <h4 class="comp-title">Hard to Use Outside a Lab</h4>
+                </div>
                 <ul class="comp-list">
-                  <li>Heavy 25.6M parameter RGB representation prone to lighting drift</li>
-                  <li>High risk of overfitting to background clutter and signer clothing</li>
-                  <li>Signer leakage occurs when background patterns correlate with labels</li>
-                  <li>Slow inference (~180ms per 32-frame sequence)</li>
+                  <li><span class="comp-icon comp-icon-x" aria-hidden="true">✕</span><span>Often require expensive depth cameras, sensors, or special gloves</span></li>
+                  <li><span class="comp-icon comp-icon-x" aria-hidden="true">✕</span><span>Easily confused by changing room backgrounds, lighting, or clothing</span></li>
+                  <li><span class="comp-icon comp-icon-x" aria-hidden="true">✕</span><span>No built-in way to watch a reference sign and practice live</span></li>
+                  <li><span class="comp-icon comp-icon-x" aria-hidden="true">✕</span><span>Slow downloads or complex setup before you can try a single sign</span></li>
                 </ul>
               </div>
               <div class="comparison-card card-signpulse">
-                <span class="comp-tag tag-green">SIGNPULSE MK-53</span>
-                <h4 class="comp-title">53-Keypoint Kinematic Pipeline</h4>
+                <div class="comp-card-head">
+                  <span class="comp-tag tag-green">SIGNPULSE</span>
+                  <h4 class="comp-title">Built for Everyday Accessibility</h4>
+                </div>
                 <ul class="comp-list">
-                  <li>Pure coordinate trajectories completely independent of skin tone & lighting</li>
-                  <li>Shoulder-normalized scale and neck-centering guarantees true signer invariance</li>
-                  <li>Compact 3.2M parameter model resolving minimal pairs via finger velocities</li>
-                  <li>Ultra-fast streaming (~24ms latency, 30+ FPS capable on standard CPU)</li>
+                  <li><span class="comp-icon comp-icon-check" aria-hidden="true">✓</span><span>Works with any standard laptop webcam or phone camera</span></li>
+                  <li><span class="comp-icon comp-icon-check" aria-hidden="true">✓</span><span>Focuses on hand &amp; body movement — works in any room or lighting</span></li>
+                  <li><span class="comp-icon comp-icon-check" aria-hidden="true">✓</span><span>Side-by-side Learn Sign player lets you watch and practice live</span></li>
+                  <li><span class="comp-icon comp-icon-check" aria-hidden="true">✓</span><span>Instant on-screen results directly in your web browser</span></li>
                 </ul>
               </div>
             </div>
@@ -843,18 +244,18 @@
           <div class="section-container">
             <div class="streamline-cta-box">
               <div class="cta-text-block">
-                <h3 class="cta-headline">Ready to Test the ASL Model Live?</h3>
-                <p class="cta-subtitle">Launch the real-time camera studio with 53-point whole-body tracking, or test an offline benchmark clip.</p>
+                <h3 class="cta-headline">Ready to Try SignPulse Live?</h3>
+                <p class="cta-subtitle">Open your camera to translate and practice signs in real time, or upload a short video clip to check.</p>
               </div>
               <div class="cta-buttons-block">
                 <button class="streamline-btn-pill" data-route="camera">
                   <svg class="pill-bolt" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                   </svg>
-                  <span>Launch Live Studio</span>
+                  <span>Open Live Camera</span>
                 </button>
                 <button class="streamline-btn-outline" data-route="upload">
-                  <span>Open Video Deck</span>
+                  <span>Upload a Sign Video</span>
                 </button>
               </div>
             </div>
@@ -902,28 +303,6 @@
                   <button id="mirrorCameraBtn" class="streamline-btn-outline btn-studio-ctrl" title="Mirror Camera Feed">
                     <span>Flip View</span>
                   </button>
-                </div>
-
-                <!-- Unified Full-Dataset Architecture Indicator -->
-                <div class="unified-model-indicator" style="margin-top: 14px; padding: 10px 12px; background: rgba(15,23,42,0.65); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">RECOGNITION ENGINE</span>
-                    <span class="hardware-tag" style="background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid #22c55e; font-size: 10px; padding: 2px 6px;">WHOLE DATASET (100 SIGNS)</span>
-                  </div>
-                  <div style="font-size: 11px; color: #cbd5e1; font-weight: 500;">Unified Tri-Modal Ensemble • WLASL-100</div>
-                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">Pose Transformer + Attn-BiLSTM + Vision-Language</div>
-                </div>
-
-                <div class="motion-trimmer-indicator" style="margin-top: 10px; font-size: 11px; color: #38bdf8; display: flex; align-items: center; gap: 6px; background: rgba(56,189,248,0.08); padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(56,189,248,0.2);">
-                  <span class="led-indicator led-blue" style="width: 6px; height: 6px;"></span>
-                  <span>Motion Boundary Trimmer: <strong>ACTIVE</strong></span>
-                </div>
-
-                <div class="hardware-hint-bar">
-                  <span class="hint-led led-indicator led-green"></span>
-                  <div class="hint-text">
-                    <strong>Operation Tip:</strong> Center your upper body and hands in frame. When recording starts, perform the ASL gesture smoothly during the 3-second window.
-                  </div>
                 </div>
               </div>
             </aside>
@@ -975,6 +354,40 @@
                 </div>
               </div>
             </div>
+
+            <!-- Right Side: Learn Sign Reference Video Player (Same Size & Alignment as Camera) -->
+            <aside class="studio-reference-col">
+              <div class="field-monitor-housing">
+                <div class="monitor-frame-top">
+                  <div class="monitor-brand-plate">
+                    <span class="led-indicator led-blue"></span>
+                    <span>FEED 02 • LEARN SIGN REFERENCE</span>
+                  </div>
+                  <div class="monitor-status-pill" style="color: #38bdf8;">PLAYBACK ONLY</div>
+                </div>
+
+                <div class="video-container" id="learnVideoContainer">
+                  <input type="file" id="learnVideoInput" accept="video/*" hidden />
+                  <div id="learnEmptyPrompt" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; gap: 12px;">
+                    <p style="font-size: 13px; color: #94a3b8; max-width: 280px; margin: 0; line-height: 1.5;">
+                      Upload a reference sign video to watch and practice side-by-side. Predictions run from your live camera only.
+                    </p>
+                    <button id="learnUploadBtn" type="button" class="streamline-btn-outline btn-studio-ctrl" style="width: auto; padding: 10px 20px; font-size: 13px;">
+                      <span>Upload Reference Video</span>
+                    </button>
+                  </div>
+                  <video id="learnReferenceVideo" class="hidden" controls loop playsinline muted style="width: 100%; height: 100%; object-fit: contain; background: #020306;"></video>
+                </div>
+
+                <div class="monitor-frame-bottom">
+                  <span id="learnVideoName" class="bezel-label" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">PRACTICE PLAYBACK • NO PREDICTION RUN ON REFERENCE CLIP</span>
+                  <div id="learnVideoActions" class="hidden" style="display: flex; align-items: center; gap: 6px;">
+                    <button id="learnChangeBtn" type="button" style="background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); border-radius: 4px; font-size: 10px; padding: 2px 8px; cursor: pointer;">Change</button>
+                    <button id="learnEjectBtn" type="button" style="background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.35); border-radius: 4px; font-size: 10px; padding: 2px 8px; cursor: pointer;">Eject</button>
+                  </div>
+                </div>
+              </div>
+            </aside>
 
           </div>
         </div>
@@ -1792,6 +1205,6 @@ $$\mathbf{t}_c = \text{Normalize}\left(\mathbf{W}_{\text{proj}} \cdot \text{Mini
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-  <script src="/frontend/app.js?v=20261123_sota_4957"></script>
+  <script src="/frontend/app.js?v=20261130_user_landing_v2"></script>
 </body>
 </html>

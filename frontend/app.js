@@ -15,32 +15,32 @@ const PERFECT_F1_CLASSES = new Set([
 // Total = 53 ASL Keypoints (349-D feature vector)
 const NUM_ASL_KEYPOINTS = 53;
 
-// Deep learning pipeline documentation for interactive diagram
+// Interactive step descriptions for the Overview landing page
 const PIPELINE_STAGES = {
   video: {
-    title: "Stage 1: Video Capture & Uniform Temporal Sampling",
-    desc: "Ingests raw video streams from client webcam or uploaded clips. Uniformly samples 32 equidistant frames across the gesture duration, ensuring temporal consistency.",
-    tags: ["OpenCV", "HTML5 Canvas", "32 Frames", "25 FPS Target"]
+    title: "Step 1: Open Your Camera or Pick a Clip",
+    desc: "Start your webcam for live translation, or drop in a short video clip. SignPulse captures your gesture smoothly over a short 3-second window.",
+    tags: ["Webcam Ready", "Video Upload", "3-Second Window", "No Setup Needed"]
   },
   pose: {
-    title: "Stage 2: 53-Point Whole-Body Pose Estimation",
-    desc: "Extracts 53 keypoints in real time: 11 upper body/face joints, 21 left hand landmarks, and 21 right hand landmarks. Eliminates appearance bias (lighting, clothing, skin tone) entirely.",
-    tags: ["RTMPose-m / MediaPipe", "53 Keypoints", "11 Body + 42 Hands", "(x, y, conf)"]
+    title: "Step 2: Spot Hands, Fingers & Arms",
+    desc: "Gently locates 53 key points across your hands, wrists, elbows, and shoulders so even small finger movements are captured clearly.",
+    tags: ["Hands & Fingers", "Upper Body", "Live Tracking"]
   },
   norm: {
-    title: "Stage 3: Shoulder-Span & Center Normalization",
-    desc: "Applies translation to center the skeleton relative to the mid-shoulder / neck reference point, followed by uniform scaling by inter-shoulder distance. Guarantees distance invariance regardless of signer position.",
-    tags: ["Spatial Invariance", "Signer Centered", "Scale Invariant", "Zero Leakage"]
+    title: "Step 3: Ignore the Room & Background",
+    desc: "Centers around your shoulders and adjusts for camera distance automatically — so it works whether you are close up or standing back in any room.",
+    tags: ["Any Room", "Any Lighting", "Distance Friendly"]
   },
   features: {
-    title: "Stage 4: First-Order Velocity & Motion Differencing",
-    desc: "Concatenates normalized joint coordinates with frame-to-frame velocity deltas (Δx, Δy) and joint distance metrics into a dense 349-dimensional vector per frame [32, 349].",
-    tags: ["Velocity Vectors", "349-D Dense Vector", "Trajectory Kinematics"]
+    title: "Step 4: Follow the Smooth Motion",
+    desc: "Reads the direction, speed, and shape of your hands while ignoring pauses at the start and end of your gesture.",
+    tags: ["Motion Flow", "Pause Trimming", "Natural Signing"]
   },
   lstm: {
-    title: "Stage 5: BiLSTM Temporal Sequence Classification",
-    desc: "Processes the 32-step sequence through bidirectional LSTM layers with dropout regularization. Final hidden representations are mapped through a dense projection layer into 100 class logits.",
-    tags: ["PyTorch BiLSTM", "100 Sign Logits", "Softmax Cross-Entropy", "Top-5 Probabilities"]
+    title: "Step 5: Show the Matching Word",
+    desc: "Matches your sign across 100 everyday ASL words and displays the top candidates on screen in milliseconds.",
+    tags: ["100 Everyday Signs", "Instant Result", "Top-5 Matches"]
   }
 };
 
@@ -74,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLiveCamera();
   initDraggableHud();
   initDropzone();
+  initLearnReferencePlayer();
   initSampleClips();
 });
 
@@ -890,6 +891,57 @@ function initDraggableHud() {
       hud.style.top = `${Math.max(pad, Math.min(rect.top, maxTop))}px`;
     }
   });
+}
+
+// ==========================================================================
+// 5b. Learn Sign Reference Video Player (Model Studio - Playback Only)
+// ==========================================================================
+function initLearnReferencePlayer() {
+  const fileInput = document.getElementById("learnVideoInput");
+  const uploadBtn = document.getElementById("learnUploadBtn");
+  const changeBtn = document.getElementById("learnChangeBtn");
+  const ejectBtn = document.getElementById("learnEjectBtn");
+  const emptyPrompt = document.getElementById("learnEmptyPrompt");
+  const videoActions = document.getElementById("learnVideoActions");
+  const videoNameEl = document.getElementById("learnVideoName");
+  const refVideo = document.getElementById("learnReferenceVideo");
+  if (!fileInput || !uploadBtn || !refVideo) return;
+
+  let currentObjUrl = null;
+  const openPicker = () => fileInput.click();
+
+  uploadBtn.addEventListener("click", openPicker);
+  if (changeBtn) changeBtn.addEventListener("click", openPicker);
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+    currentObjUrl = URL.createObjectURL(file);
+    refVideo.src = currentObjUrl;
+    refVideo.classList.remove("hidden");
+    if (emptyPrompt) emptyPrompt.classList.add("hidden");
+    if (videoActions) videoActions.classList.remove("hidden");
+    if (videoNameEl) videoNameEl.textContent = `REFERENCE: ${file.name}`;
+    refVideo.play().catch(() => {});
+  });
+
+  if (ejectBtn) {
+    ejectBtn.addEventListener("click", () => {
+      refVideo.pause();
+      refVideo.removeAttribute("src");
+      refVideo.load();
+      refVideo.classList.add("hidden");
+      if (emptyPrompt) emptyPrompt.classList.remove("hidden");
+      if (videoActions) videoActions.classList.add("hidden");
+      if (videoNameEl) videoNameEl.textContent = "PRACTICE PLAYBACK • NO PREDICTION RUN ON REFERENCE CLIP";
+      if (currentObjUrl) {
+        URL.revokeObjectURL(currentObjUrl);
+        currentObjUrl = null;
+      }
+      fileInput.value = "";
+    });
+  }
 }
 
 // ==========================================================================

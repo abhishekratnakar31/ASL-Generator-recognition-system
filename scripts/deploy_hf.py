@@ -17,7 +17,7 @@ IGNORE_PATTERNS = [
     "*.pyc",
     "*.npy",
     "*.npz",
-    "*.mp4",
+    "data/**/*.mp4",
     ".DS_Store",
 ]
 

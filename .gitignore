@@ -94,6 +94,7 @@ videos/
 *.npz
 .pytest_cache/
 *.mp4
+!frontend/assets/videos/bg_video.mp4
 *.avi
 *.mov
 *.mkv
